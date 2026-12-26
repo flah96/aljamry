@@ -55,11 +55,11 @@ export function AdminPricingTab({ phones, settings, onChanged, onNotify }: Props
   };
 
   return (
-    <div className="space-y-6">
-      <form onSubmit={handleBulkUpdate} className="clay-surface rounded-[32px] p-6 sm:p-8 space-y-5">
+    <div className="space-y-5">
+      <form onSubmit={handleBulkUpdate} className="card-flat p-5 sm:p-6 space-y-4">
         <div>
-          <h3 className="text-xl font-bold text-[#232D3C]">تحديث سعر الصرف الجماعي</h3>
-          <p className="text-sm text-[#67758B] mt-1">
+          <h3 className="text-lg font-bold text-[#1E293B]">تحديث سعر الصرف الجماعي</h3>
+          <p className="text-sm text-[#5B6B7F] mt-1">
             يُضرب سعر الصرف في سعر الدولار لكل الهواتف المضبوطة على «محسوب تلقائياً»، ويُسجّل إدخال
             جديد في سجل الأسعار دون المساس بالهواتف المسعّرة يدوياً.
           </p>
@@ -67,7 +67,7 @@ export function AdminPricingTab({ phones, settings, onChanged, onNotify }: Props
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <label className="space-y-1.5">
-            <span className="text-xs font-bold text-[#67758B]">
+            <span className="text-xs font-bold text-[#5B6B7F]">
               سعر الصرف الجديد (كم جنيه سوداني مقابل 1 دولار)
             </span>
             <input
@@ -78,23 +78,23 @@ export function AdminPricingTab({ phones, settings, onChanged, onNotify }: Props
               value={rateInput}
               onChange={(e) => setRateInput(e.target.value)}
               placeholder="مثال: 2600"
-              className="w-full clay-well rounded-[18px] px-4 py-3 text-lg font-bold text-[#232D3C] tabular-nums"
+              className="input-flat w-full px-3.5 py-2.5 text-base font-bold tabular-nums"
             />
           </label>
           <label className="space-y-1.5">
-            <span className="text-xs font-bold text-[#67758B]">ملاحظة التحديث (اختياري)</span>
+            <span className="text-xs font-bold text-[#5B6B7F]">ملاحظة التحديث (اختياري)</span>
             <input
               type="text"
               value={note}
               onChange={(e) => setNote(e.target.value)}
               placeholder="مثال: مراجعة أسبوعية لسعر الصرف"
-              className="w-full clay-well rounded-[18px] px-4 py-3 text-sm text-[#232D3C]"
+              className="input-flat w-full px-3.5 py-2.5 text-sm"
             />
           </label>
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <span className="text-xs text-[#67758B] tabular-nums">
+          <span className="text-xs text-[#5B6B7F] tabular-nums">
             سعر الصرف الحالي:{' '}
             {settings.exchangeRate ? `${formatNumber(settings.exchangeRate)} ج.س` : 'غير محدد'}
             <span aria-hidden="true" className="mx-2">·</span>
@@ -103,7 +103,7 @@ export function AdminPricingTab({ phones, settings, onChanged, onNotify }: Props
           <button
             type="submit"
             disabled={updating || !parsedRate}
-            className="btn-jade px-6 py-3 text-sm font-bold inline-flex items-center gap-2 cursor-pointer disabled:opacity-50"
+            className="btn-primary px-5 py-2.5 text-sm font-bold gap-2 cursor-pointer disabled:opacity-50"
           >
             <RefreshCw className={`w-4 h-4 ${updating ? 'animate-spin' : ''}`} />
             <span>{updating ? 'جارٍ التحديث...' : 'اعتماد التحديث الجماعي'}</span>
@@ -111,30 +111,28 @@ export function AdminPricingTab({ phones, settings, onChanged, onNotify }: Props
         </div>
       </form>
 
-      <div className="clay-surface rounded-[30px] p-6 space-y-4">
-        <h4 className="text-base font-bold text-[#232D3C]">معاينة الأسعار قبل التحديث</h4>
+      <div className="card-flat p-5 sm:p-6 space-y-3">
+        <h4 className="text-base font-bold text-[#1E293B]">معاينة الأسعار قبل التحديث</h4>
         {autoPhones.length > 0 ? (
-          <div className="overflow-x-auto">
-            <table className="w-full text-right text-sm border-separate border-spacing-y-2">
-              <thead>
-                <tr className="text-xs text-[#67758B]">
-                  <th className="px-3 py-1">الهاتف</th>
-                  <th className="px-3 py-1">الدولار</th>
-                  <th className="px-3 py-1">السعر الحالي</th>
-                  <th className="px-3 py-1">بعد التحديث</th>
+          <div className="overflow-x-auto border border-[#E2E8F0] rounded-md">
+            <table className="w-full text-right text-sm">
+              <thead className="bg-[#0B3B60] text-white text-xs">
+                <tr>
+                  <th className="px-3 py-2.5 font-bold">الهاتف</th>
+                  <th className="px-3 py-2.5 font-bold">الدولار</th>
+                  <th className="px-3 py-2.5 font-bold">السعر الحالي</th>
+                  <th className="px-3 py-2.5 font-bold">بعد التحديث</th>
                 </tr>
               </thead>
-              <tbody>
-                {autoPhones.map((p) => (
-                  <tr key={p.id} className="clay-well">
-                    <td className="px-3 py-2.5 rounded-r-[14px] font-latin font-semibold">
-                      {p.name}
-                    </td>
+              <tbody className="divide-y divide-[#E2E8F0]">
+                {autoPhones.map((p, idx) => (
+                  <tr key={p.id} className={idx % 2 === 0 ? 'bg-white' : 'bg-[#F4F6F9]'}>
+                    <td className="px-3 py-2.5 font-latin font-bold">{p.name}</td>
                     <td className="px-3 py-2.5 tabular-nums">{formatUsd(p.usdPrice)}</td>
-                    <td className="px-3 py-2.5 tabular-nums text-[#67758B]">
+                    <td className="px-3 py-2.5 tabular-nums text-[#5B6B7F]">
                       {formatSdg(computePhoneSdgPrice(p, settings.exchangeRate))}
                     </td>
-                    <td className="px-3 py-2.5 rounded-l-[14px] tabular-nums font-bold text-[#2A7A62]">
+                    <td className="px-3 py-2.5 tabular-nums font-bold text-[#0B3B60]">
                       {parsedRate && p.usdPrice ? formatSdg(p.usdPrice * parsedRate) : '—'}
                     </td>
                   </tr>
@@ -143,7 +141,7 @@ export function AdminPricingTab({ phones, settings, onChanged, onNotify }: Props
             </table>
           </div>
         ) : (
-          <p className="text-sm text-[#67758B]">
+          <p className="text-sm text-[#5B6B7F]">
             لا توجد هواتف مضبوطة على التسعير التلقائي (دولار × سعر الصرف) بعد. عدّل الهاتف واختر
             مصدر السعر «محسوب».
           </p>

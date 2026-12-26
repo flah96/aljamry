@@ -35,23 +35,23 @@ export function AdminSettingsTab({ settings, onChanged, onNotify }: Props) {
   };
 
   return (
-    <form onSubmit={handleSave} className="clay-surface rounded-[32px] p-6 sm:p-8 space-y-5 max-w-2xl">
-      <h3 className="text-xl font-bold text-[#232D3C]">إعدادات الموقع والتحليلات</h3>
+    <form onSubmit={handleSave} className="card-flat p-6 space-y-4 max-w-2xl">
+      <h3 className="text-lg font-bold text-[#1E293B]">إعدادات الموقع والتحليلات</h3>
 
       <label className="space-y-1.5 block">
-        <span className="text-xs font-bold text-[#67758B]">البريد الإلكتروني لصفحة «اتصل بنا»</span>
+        <span className="text-xs font-bold text-[#5B6B7F]">البريد الإلكتروني لصفحة «اتصل بنا»</span>
         <input
           type="email"
           dir="ltr"
           required
           value={contactEmail}
           onChange={(e) => setContactEmail(e.target.value)}
-          className="w-full clay-well rounded-[16px] px-4 py-2.5 text-sm font-latin"
+          className="input-flat w-full px-3.5 py-2 text-sm font-latin"
         />
       </label>
 
       <label className="space-y-1.5 block">
-        <span className="text-xs font-bold text-[#67758B]">
+        <span className="text-xs font-bold text-[#5B6B7F]">
           معرّف Google Analytics 4 (اختياري — مثال: G-XXXXXXXXXX)
         </span>
         <input
@@ -60,12 +60,12 @@ export function AdminSettingsTab({ settings, onChanged, onNotify }: Props) {
           value={gaMeasurementId}
           onChange={(e) => setGaMeasurementId(e.target.value)}
           placeholder="G-XXXXXXXXXX"
-          className="w-full clay-well rounded-[16px] px-4 py-2.5 text-sm font-latin"
+          className="input-flat w-full px-3.5 py-2 text-sm font-latin"
         />
       </label>
 
       <label className="space-y-1.5 block">
-        <span className="text-xs font-bold text-[#67758B]">
+        <span className="text-xs font-bold text-[#5B6B7F]">
           رمز التحقق في Google Search Console (اختياري)
         </span>
         <input
@@ -74,14 +74,14 @@ export function AdminSettingsTab({ settings, onChanged, onNotify }: Props) {
           value={searchConsoleCode}
           onChange={(e) => setSearchConsoleCode(e.target.value)}
           placeholder="content value only"
-          className="w-full clay-well rounded-[16px] px-4 py-2.5 text-sm font-latin"
+          className="input-flat w-full px-3.5 py-2 text-sm font-latin"
         />
       </label>
 
       <button
         type="submit"
         disabled={saving}
-        className="btn-jade px-7 py-3 text-sm font-bold cursor-pointer disabled:opacity-50"
+        className="btn-primary px-6 py-2.5 text-sm font-bold cursor-pointer disabled:opacity-50"
       >
         {saving ? 'جارٍ الحفظ...' : 'حفظ الإعدادات'}
       </button>

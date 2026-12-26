@@ -33,7 +33,7 @@ export function SmartImage({
       <div
         role="img"
         aria-label={alt}
-        className={`flex items-center justify-center bg-[#DCE4F3] text-[#67758B] text-xs p-3 text-center ${className}`}
+        className={`flex items-center justify-center bg-[#F4F6F9] text-[#5B6B7F] text-xs p-3 text-center ${className}`}
       >
         <span>{alt}</span>
       </div>

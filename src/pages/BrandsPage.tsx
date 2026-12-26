@@ -91,56 +91,56 @@ export function BrandsPage() {
         jsonLd={breadcrumbSchema}
       />
 
-      <div className="sudnoya-container py-8 sm:py-10 space-y-8">
-        <header className="clay-surface rounded-[34px] p-6 sm:p-9">
-          <nav aria-label="مسار التنقل" className="text-xs text-[#67758B] mb-3 flex items-center gap-2">
-            <Link to="/" className="hover:text-[#232D3C]">الرئيسية</Link>
+      <div className="bg-[#F4F6F9] border-b border-[#E2E8F0] py-8">
+        <div className="sudnoya-container">
+          <nav aria-label="مسار التنقل" className="text-xs text-[#5B6B7F] mb-2 flex items-center gap-2">
+            <Link to="/" className="hover:text-[#0B3B60]">الرئيسية</Link>
             <span aria-hidden="true">/</span>
-            <span className="text-[#232D3C] font-medium">التصنيفات والشركات</span>
+            <span className="text-[#1E293B] font-medium">التصنيفات والشركات</span>
           </nav>
-          <h1 className="text-3xl sm:text-4xl font-light text-[#232D3C] mb-2">
-            تصنيفات <span className="font-bold">الهواتف والشركات</span>
+          <h1 className="text-2xl sm:text-3xl font-bold text-[#1E293B] mb-2">
+            تصنيفات <span className="heading-highlight-navy">الهواتف والشركات</span>
           </h1>
-          <p className="text-sm sm:text-base text-[#67758B] max-w-2xl leading-relaxed">
+          <p className="text-sm text-[#5B6B7F] max-w-2xl leading-relaxed">
             صفِّ الهواتف حسب الشركة مع عرض شعارها والشركة الأم، أو حسب الميزانية والاستخدام اليومي.
           </p>
 
-          {/* Search & Reset */}
-          <div className="mt-6 flex flex-col sm:flex-row gap-3">
-            <div className="clay-well rounded-[99px] flex items-center gap-2 px-4 py-2 flex-1">
-              <Search className="w-4 h-4 text-[#67758B] shrink-0" />
+          <div className="mt-5 flex flex-col sm:flex-row gap-2.5 max-w-2xl">
+            <div className="relative flex-1">
+              <Search className="w-4 h-4 text-[#5B6B7F] absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="search"
                 value={searchQuery}
                 onChange={(e) => updateFilter('q', e.target.value)}
                 placeholder="ابحث باسم الهاتف أو الموديل..."
                 aria-label="ابحث في التصنيفات"
-                className="w-full bg-transparent text-sm text-[#232D3C] placeholder:text-[#67758B] focus:outline-none py-1"
+                className="input-flat w-full pr-9 pl-3 py-2 text-sm"
               />
             </div>
             {hasFilters ? (
               <button
                 type="button"
                 onClick={clearFilters}
-                className="btn-glossy px-5 py-2.5 text-sm font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer shrink-0"
+                className="btn-outline px-4 py-2 text-sm font-bold gap-1.5 cursor-pointer shrink-0"
               >
                 <X className="w-4 h-4" />
                 مسح التصفية
               </button>
             ) : null}
           </div>
-        </header>
+        </div>
+      </div>
 
-        {/* Brands Grid with Parent Company Logos */}
+      <div className="sudnoya-container py-8 space-y-6">
         <section aria-label="تصفية حسب الشركة">
-          <h2 className="text-lg font-bold text-[#232D3C] mb-3">الشركات</h2>
-          <div className="flex flex-wrap gap-3">
+          <h2 className="text-base font-bold text-[#1E293B] mb-3">الشركات</h2>
+          <div className="flex flex-wrap gap-2">
             <button
               type="button"
               onClick={() => updateFilter('brand', '')}
               aria-pressed={!selectedBrandSlug}
-              className={`rounded-[99px] px-5 py-2.5 text-sm font-semibold cursor-pointer min-h-[44px] ${
-                !selectedBrandSlug ? 'btn-jade' : 'btn-glossy text-[#232D3C]'
+              className={`px-4 py-2 text-sm font-bold cursor-pointer ${
+                !selectedBrandSlug ? 'btn-primary' : 'btn-outline'
               }`}
             >
               الكل
@@ -153,76 +153,59 @@ export function BrandsPage() {
                   type="button"
                   onClick={() => updateFilter('brand', active ? '' : b.slug)}
                   aria-pressed={active}
-                  className={`rounded-[99px] px-4 py-2 text-sm font-semibold cursor-pointer min-h-[44px] flex items-center gap-2 ${
-                    active ? 'btn-jade' : 'btn-glossy text-[#232D3C]'
+                  className={`px-4 py-2 text-sm font-bold cursor-pointer gap-2 ${
+                    active ? 'btn-primary' : 'btn-outline'
                   }`}
                 >
                   {b.logoUrl ? (
                     <SmartImage
                       src={b.logoUrl}
                       alt={b.name}
-                      className="w-5 h-5 rounded-full"
+                      className="w-4 h-4"
                       objectFit="contain"
                     />
                   ) : null}
-                  <span className="font-display-latin">{b.name}</span>
-                  {b.parentLogoUrl ? (
-                    <SmartImage
-                      src={b.parentLogoUrl}
-                      alt={b.parentCompanyName}
-                      className="w-4 h-4 rounded-full opacity-75"
-                      objectFit="contain"
-                    />
-                  ) : null}
+                  <span className="font-latin">{b.name}</span>
                 </button>
               );
             })}
           </div>
 
           {activeBrand ? (
-            <div className="mt-4 clay-soft rounded-[26px] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div className="flex items-center gap-3.5">
+            <div className="mt-4 surface-muted p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="flex items-center gap-3">
                 {activeBrand.logoUrl ? (
                   <SmartImage
                     src={activeBrand.logoUrl}
                     alt={`شعار ${activeBrand.name}`}
-                    className="w-12 h-12 rounded-2xl clay-well p-1.5"
+                    className="w-11 h-11 rounded border border-[#E2E8F0] bg-white p-1"
                     objectFit="contain"
                   />
                 ) : null}
                 <div>
-                  <h3 className="text-lg font-bold text-[#232D3C]">
+                  <h3 className="text-base font-bold text-[#1E293B]">
                     {activeBrand.nameAr}{' '}
-                    <span className="font-display-latin font-normal text-[#67758B] text-base">
+                    <span className="font-latin font-normal text-[#5B6B7F] text-sm">
                       ({activeBrand.name})
                     </span>
                   </h3>
                   {activeBrand.parentCompanyName ? (
-                    <p className="text-xs text-[#67758B] flex items-center gap-2 mt-0.5">
-                      <span>الشركة الأم: {activeBrand.parentCompanyName}</span>
-                      {activeBrand.parentLogoUrl ? (
-                        <SmartImage
-                          src={activeBrand.parentLogoUrl}
-                          alt={activeBrand.parentCompanyName}
-                          className="w-4 h-4 rounded-sm"
-                          objectFit="contain"
-                        />
-                      ) : null}
+                    <p className="text-xs text-[#5B6B7F] mt-0.5">
+                      الشركة الأم: {activeBrand.parentCompanyName}
                     </p>
                   ) : null}
                 </div>
               </div>
               {activeBrand.description ? (
-                <p className="text-sm text-[#67758B] max-w-md">{activeBrand.description}</p>
+                <p className="text-xs text-[#5B6B7F] max-w-md">{activeBrand.description}</p>
               ) : null}
             </div>
           ) : null}
         </section>
 
-        {/* Usage & Price Filter Controls */}
         <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="clay-soft rounded-[28px] p-5">
-            <h2 className="text-sm font-bold text-[#232D3C] mb-3">حسب الاستخدام</h2>
+          <div className="card-flat p-4">
+            <h2 className="text-sm font-bold text-[#1E293B] mb-2.5">حسب الاستخدام</h2>
             <div className="flex flex-wrap gap-2">
               {(['camera', 'gaming', 'battery', 'daily'] as UsageTag[]).map((tag) => {
                 const active = selectedUsage === tag;
@@ -232,8 +215,8 @@ export function BrandsPage() {
                     type="button"
                     onClick={() => updateFilter('usage', active ? '' : tag)}
                     aria-pressed={active}
-                    className={`rounded-[99px] px-4 py-2 text-xs sm:text-sm font-semibold cursor-pointer min-h-[40px] ${
-                      active ? 'btn-jade' : 'btn-glossy text-[#232D3C]'
+                    className={`px-3.5 py-1.5 text-xs sm:text-sm font-bold cursor-pointer ${
+                      active ? 'btn-primary' : 'btn-outline'
                     }`}
                   >
                     {USAGE_LABELS[tag]}
@@ -243,8 +226,8 @@ export function BrandsPage() {
             </div>
           </div>
 
-          <div className="clay-soft rounded-[28px] p-5">
-            <h2 className="text-sm font-bold text-[#232D3C] mb-3">حسب الفئة السعرية</h2>
+          <div className="card-flat p-4">
+            <h2 className="text-sm font-bold text-[#1E293B] mb-2.5">حسب الفئة السعرية</h2>
             <div className="flex flex-wrap gap-2">
               {PRICE_TIERS.map((tier) => {
                 const active = selectedTierId === tier.id;
@@ -254,8 +237,8 @@ export function BrandsPage() {
                     type="button"
                     onClick={() => updateFilter('tier', active ? '' : tier.id)}
                     aria-pressed={active}
-                    className={`rounded-[99px] px-4 py-2 text-xs sm:text-sm font-semibold cursor-pointer min-h-[40px] ${
-                      active ? 'btn-jade' : 'btn-glossy text-[#232D3C]'
+                    className={`px-3.5 py-1.5 text-xs sm:text-sm font-bold cursor-pointer ${
+                      active ? 'btn-primary' : 'btn-outline'
                     }`}
                   >
                     {tier.label}
@@ -266,33 +249,30 @@ export function BrandsPage() {
           </div>
         </section>
 
-        {/* Results */}
         <section aria-live="polite">
-          <div className="flex items-center justify-between mb-4">
-            <h2 className="text-xl font-bold text-[#232D3C]">
-              النتائج{' '}
-              <span className="text-sm font-normal text-[#67758B] tabular-nums">
-                ({filteredPhones.length})
-              </span>
-            </h2>
-          </div>
+          <h2 className="text-lg font-bold text-[#1E293B] mb-4">
+            النتائج{' '}
+            <span className="text-sm font-normal text-[#5B6B7F] tabular-nums">
+              ({filteredPhones.length})
+            </span>
+          </h2>
 
           {loading ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {[1, 2, 3].map((n) => (
-                <div key={n} className="clay-surface rounded-[30px] p-5 h-[300px] animate-pulse" />
+                <div key={n} className="card-flat p-4 h-[280px]" />
               ))}
             </div>
           ) : filteredPhones.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {filteredPhones.map((phone) => (
                 <PhoneCard key={phone.id} phone={phone} />
               ))}
             </div>
           ) : (
-            <div className="clay-surface rounded-[30px] p-10 text-center">
-              <p className="text-lg font-bold text-[#232D3C] mb-2">لا توجد نتائج مطابقة حالياً</p>
-              <p className="text-sm text-[#67758B] max-w-md mx-auto">
+            <div className="surface-muted p-8 text-center">
+              <p className="text-base font-bold text-[#0B3B60] mb-1.5">لا توجد نتائج مطابقة حالياً</p>
+              <p className="text-sm text-[#5B6B7F] max-w-md mx-auto">
                 قد تكون الهواتف في هذا التصنيف قيد المراجعة كمسودات، أو جرّب إزالة بعض عوامل التصفية.
               </p>
             </div>

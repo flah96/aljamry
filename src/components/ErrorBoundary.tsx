@@ -27,11 +27,11 @@ export class ErrorBoundary extends Component<Props, State> {
     if (this.state.hasError) {
       return (
         <div className="sudnoya-container py-16">
-          <div className="clay-surface rounded-[32px] p-8 text-center max-w-xl mx-auto">
-            <h1 className="text-2xl font-bold text-[#232D3C] mb-3">
+          <div className="card-flat p-8 text-center max-w-xl mx-auto">
+            <h1 className="text-2xl font-bold text-[#0B3B60] mb-3">
               تعذر تحميل هذا الجزء من الصفحة
             </h1>
-            <p className="text-[#67758B] mb-6 leading-relaxed">
+            <p className="text-[#5B6B7F] mb-6 leading-relaxed">
               حدّث الصفحة أو عد إلى الرئيسية. إذا استمرت المشكلة تأكد من اتصال الإنترنت.
             </p>
             <button
@@ -40,7 +40,7 @@ export class ErrorBoundary extends Component<Props, State> {
                 this.setState({ hasError: false, message: '' });
                 window.location.href = '/';
               }}
-              className="btn-jade px-6 py-3 font-semibold text-sm cursor-pointer"
+              className="btn-primary px-6 py-2.5 font-bold text-sm cursor-pointer"
             >
               العودة إلى الرئيسية
             </button>

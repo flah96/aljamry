@@ -110,33 +110,33 @@ export function AdminPage() {
         noIndex
       />
 
-      <div className="sudnoya-container py-8 sm:py-10 space-y-6">
+      <div className="sudnoya-container py-8 space-y-6">
         {!authReady ? (
-          <div className="clay-surface rounded-[34px] p-10 text-center text-[#67758B]">
+          <div className="card-flat p-8 text-center text-[#5B6B7F]">
             جارٍ التحقق من الجلسة...
           </div>
         ) : !isAdmin ? (
-          <div className="clay-surface rounded-[36px] p-8 sm:p-12 max-w-lg mx-auto text-center space-y-5">
-            <div className="clay-well w-16 h-16 rounded-full mx-auto flex items-center justify-center text-[#2A7A62]">
-              <ShieldCheck className="w-8 h-8" />
+          <div className="card-flat p-8 sm:p-10 max-w-lg mx-auto text-center space-y-4">
+            <div className="w-14 h-14 rounded-md bg-[#E8F1F8] mx-auto flex items-center justify-center text-[#0B3B60]">
+              <ShieldCheck className="w-7 h-7" />
             </div>
-            <h1 className="text-2xl sm:text-3xl font-bold text-[#232D3C]">إدارة سدنويا</h1>
-            <p className="text-sm text-[#67758B] leading-relaxed">
+            <h1 className="text-2xl font-bold text-[#1E293B]">إدارة سدنويا</h1>
+            <p className="text-sm text-[#5B6B7F] leading-relaxed">
               الدخول متاح حصرياً عبر حساب Google المصرّح به (
-              <span className="font-latin text-[#232D3C] font-semibold" dir="ltr">
+              <span className="font-latin text-[#0B3B60] font-bold" dir="ltr">
                 {ADMIN_EMAIL}
               </span>
               ) والمحمي بقواعد أمان Firestore.
             </p>
             {authError ? (
-              <p role="alert" className="clay-well rounded-[18px] px-4 py-3 text-sm text-[#B45345] font-medium">
+              <p role="alert" className="bg-[#FEF3F2] border border-[#FECDCA] rounded px-4 py-2.5 text-sm text-[#B42318] font-medium">
                 {authError}
               </p>
             ) : null}
             <button
               type="button"
               onClick={() => void signInAdmin()}
-              className="btn-jade px-8 py-3.5 text-sm font-bold cursor-pointer inline-flex items-center justify-center"
+              className="btn-primary px-7 py-2.5 text-sm font-bold cursor-pointer"
             >
               تسجيل الدخول بحساب Google
             </button>
@@ -144,23 +144,23 @@ export function AdminPage() {
         ) : (
           <>
             {/* Admin Header */}
-            <header className="clay-surface rounded-[34px] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <header className="card-flat p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
               <div>
-                <h1 className="text-2xl sm:text-3xl font-bold text-[#232D3C]">
+                <h1 className="text-2xl font-bold text-[#1E293B]">
                   لوحة إدارة سدنويا
                 </h1>
-                <p className="text-xs sm:text-sm text-[#67758B] mt-1 font-latin" dir="ltr">
+                <p className="text-xs sm:text-sm text-[#5B6B7F] mt-1 font-latin" dir="ltr">
                   {user?.email}
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="flex flex-wrap items-center gap-2.5">
                 {phones.length < 20 || brands.length < 7 ? (
                   <button
                     type="button"
                     onClick={() => void handleSeed()}
                     disabled={seeding}
-                    className="btn-jade px-5 py-2.5 text-sm font-bold inline-flex items-center gap-2 cursor-pointer disabled:opacity-50"
+                    className="btn-amber px-4 py-2 text-sm font-bold gap-2 cursor-pointer disabled:opacity-50"
                   >
                     <Database className="w-4 h-4" />
                     <span>
@@ -173,7 +173,7 @@ export function AdminPage() {
                 <button
                   type="button"
                   onClick={() => void signOutAdmin()}
-                  className="btn-glossy px-4 py-2.5 text-sm font-semibold inline-flex items-center gap-2 cursor-pointer"
+                  className="btn-outline px-4 py-2 text-sm font-bold gap-2 cursor-pointer"
                 >
                   <LogOut className="w-4 h-4" />
                   خروج
@@ -185,50 +185,50 @@ export function AdminPage() {
               <div
                 role="status"
                 aria-live="polite"
-                className="clay-well rounded-[22px] px-5 py-3.5 text-sm font-semibold text-[#2A7A62]"
+                className="bg-[#E8F1F8] border border-[#0B3B60]/20 rounded px-4 py-3 text-sm font-bold text-[#0B3B60]"
               >
                 {notice}
               </div>
             ) : null}
 
             {/* Summary KPIs */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
-              <div className="clay-soft rounded-[24px] p-4">
-                <p className="text-xs text-[#67758B]">الهواتف المنشورة</p>
-                <p className="text-2xl font-bold text-[#2A7A62] tabular-nums mt-1">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div className="surface-muted p-4">
+                <p className="text-xs text-[#5B6B7F]">الهواتف المنشورة</p>
+                <p className="text-2xl font-bold text-[#0B3B60] tabular-nums mt-1">
                   {phones.filter((p) => p.status === 'published').length}
                 </p>
               </div>
-              <div className="clay-soft rounded-[24px] p-4">
-                <p className="text-xs text-[#67758B]">المسودات</p>
-                <p className="text-2xl font-bold text-[#232D3C] tabular-nums mt-1">
+              <div className="surface-muted p-4">
+                <p className="text-xs text-[#5B6B7F]">المسودات</p>
+                <p className="text-2xl font-bold text-[#1E293B] tabular-nums mt-1">
                   {phones.filter((p) => p.status === 'draft').length}
                 </p>
               </div>
-              <div className="clay-soft rounded-[24px] p-4">
-                <p className="text-xs text-[#67758B]">الشركات</p>
-                <p className="text-2xl font-bold text-[#232D3C] tabular-nums mt-1">
+              <div className="surface-muted p-4">
+                <p className="text-xs text-[#5B6B7F]">الشركات</p>
+                <p className="text-2xl font-bold text-[#1E293B] tabular-nums mt-1">
                   {brands.length}
                 </p>
               </div>
-              <div className="clay-soft rounded-[24px] p-4">
-                <p className="text-xs text-[#67758B]">المقالات والمراجعات</p>
-                <p className="text-2xl font-bold text-[#232D3C] tabular-nums mt-1">
+              <div className="surface-muted p-4">
+                <p className="text-xs text-[#5B6B7F]">المقالات والمراجعات</p>
+                <p className="text-2xl font-bold text-[#1E293B] tabular-nums mt-1">
                   {articles.length}
                 </p>
               </div>
             </div>
 
             {/* Tabs */}
-            <nav aria-label="أقسام الإدارة" className="flex flex-wrap gap-2">
+            <nav aria-label="أقسام الإدارة" className="flex flex-wrap gap-2 border-b border-[#E2E8F0] pb-3">
               {TABS.map((t) => (
                 <button
                   key={t.id}
                   type="button"
                   onClick={() => setTab(t.id)}
                   aria-pressed={tab === t.id}
-                  className={`px-5 py-2.5 rounded-[99px] text-sm font-bold cursor-pointer whitespace-nowrap ${
-                    tab === t.id ? 'btn-jade' : 'btn-glossy text-[#232D3C]'
+                  className={`px-4 py-2 text-sm font-bold cursor-pointer whitespace-nowrap ${
+                    tab === t.id ? 'btn-primary' : 'btn-outline'
                   }`}
                 >
                   {t.label}
@@ -237,7 +237,7 @@ export function AdminPage() {
             </nav>
 
             {loadingData ? (
-              <div className="clay-surface rounded-[30px] p-10 text-center text-sm text-[#67758B]">
+              <div className="card-flat p-8 text-center text-sm text-[#5B6B7F]">
                 جارٍ تحميل بيانات لوحة الإدارة...
               </div>
             ) : tab === 'phones' ? (

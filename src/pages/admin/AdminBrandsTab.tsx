@@ -99,12 +99,12 @@ export function AdminBrandsTab({ brands, onChanged, onNotify }: Props) {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       <div className="flex justify-end">
         <button
           type="button"
           onClick={openNew}
-          className="btn-jade px-5 py-2.5 text-sm font-bold inline-flex items-center gap-2 cursor-pointer"
+          className="btn-primary px-5 py-2 text-sm font-bold gap-2 cursor-pointer"
         >
           <Plus className="w-4 h-4" />
           إضافة شركة
@@ -112,15 +112,15 @@ export function AdminBrandsTab({ brands, onChanged, onNotify }: Props) {
       </div>
 
       {editing ? (
-        <form onSubmit={handleSave} className="clay-surface rounded-[32px] p-6 space-y-4">
-          <div className="flex items-center justify-between">
-            <h3 className="text-lg font-bold text-[#232D3C]">
+        <form onSubmit={handleSave} className="card-flat p-5 sm:p-6 space-y-4">
+          <div className="flex items-center justify-between pb-2 border-b border-[#E2E8F0]">
+            <h3 className="text-lg font-bold text-[#1E293B]">
               {isNew ? 'إضافة شركة جديدة' : `تعديل: ${editing.name}`}
             </h3>
             <button
               type="button"
               onClick={() => setEditing(null)}
-              className="w-9 h-9 rounded-full btn-glossy flex items-center justify-center cursor-pointer"
+              className="btn-outline w-9 h-9 cursor-pointer"
               aria-label="إغلاق"
             >
               <X className="w-4 h-4" />
@@ -129,107 +129,107 @@ export function AdminBrandsTab({ brands, onChanged, onNotify }: Props) {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             <label className="space-y-1">
-              <span className="text-xs font-bold text-[#67758B]">الاسم بالإنجليزية *</span>
+              <span className="text-xs font-bold text-[#5B6B7F]">الاسم بالإنجليزية *</span>
               <input
                 type="text"
                 required
                 dir="ltr"
                 value={editing.name}
                 onChange={(e) => setEditing({ ...editing, name: e.target.value })}
-                className="w-full clay-well rounded-[14px] px-3.5 py-2 text-sm font-latin"
+                className="input-flat w-full px-3.5 py-2 text-sm font-latin"
               />
             </label>
             <label className="space-y-1">
-              <span className="text-xs font-bold text-[#67758B]">الاسم بالعربية *</span>
+              <span className="text-xs font-bold text-[#5B6B7F]">الاسم بالعربية *</span>
               <input
                 type="text"
                 required
                 value={editing.nameAr}
                 onChange={(e) => setEditing({ ...editing, nameAr: e.target.value })}
-                className="w-full clay-well rounded-[14px] px-3.5 py-2 text-sm"
+                className="input-flat w-full px-3.5 py-2 text-sm"
               />
             </label>
             <label className="space-y-1">
-              <span className="text-xs font-bold text-[#67758B]">الترتيب</span>
+              <span className="text-xs font-bold text-[#5B6B7F]">الترتيب</span>
               <input
                 type="number"
                 value={editing.sortOrder}
                 onChange={(e) => setEditing({ ...editing, sortOrder: e.target.value })}
-                className="w-full clay-well rounded-[14px] px-3.5 py-2 text-sm tabular-nums"
+                className="input-flat w-full px-3.5 py-2 text-sm tabular-nums"
               />
             </label>
             <label className="space-y-1">
-              <span className="text-xs font-bold text-[#67758B]">رابط شعار الشركة (https://)</span>
+              <span className="text-xs font-bold text-[#5B6B7F]">رابط شعار الشركة (https://)</span>
               <input
                 type="url"
                 dir="ltr"
                 value={editing.logoUrl}
                 onChange={(e) => setEditing({ ...editing, logoUrl: e.target.value })}
-                className="w-full clay-well rounded-[14px] px-3.5 py-2 text-sm font-latin"
+                className="input-flat w-full px-3.5 py-2 text-sm font-latin"
               />
             </label>
             <label className="space-y-1">
-              <span className="text-xs font-bold text-[#67758B]">اسم الشركة الأم</span>
+              <span className="text-xs font-bold text-[#5B6B7F]">اسم الشركة الأم</span>
               <input
                 type="text"
                 value={editing.parentCompanyName}
                 onChange={(e) => setEditing({ ...editing, parentCompanyName: e.target.value })}
-                className="w-full clay-well rounded-[14px] px-3.5 py-2 text-sm"
+                className="input-flat w-full px-3.5 py-2 text-sm"
               />
             </label>
             <label className="space-y-1">
-              <span className="text-xs font-bold text-[#67758B]">رابط شعار الشركة الأم (https://)</span>
+              <span className="text-xs font-bold text-[#5B6B7F]">رابط شعار الشركة الأم (https://)</span>
               <input
                 type="url"
                 dir="ltr"
                 value={editing.parentLogoUrl}
                 onChange={(e) => setEditing({ ...editing, parentLogoUrl: e.target.value })}
-                className="w-full clay-well rounded-[14px] px-3.5 py-2 text-sm font-latin"
+                className="input-flat w-full px-3.5 py-2 text-sm font-latin"
               />
             </label>
           </div>
 
           <label className="space-y-1 block">
-            <span className="text-xs font-bold text-[#67758B]">وصف قصير</span>
+            <span className="text-xs font-bold text-[#5B6B7F]">وصف قصير</span>
             <textarea
               rows={2}
               value={editing.description}
               onChange={(e) => setEditing({ ...editing, description: e.target.value })}
-              className="w-full clay-well rounded-[16px] p-3 text-sm"
+              className="input-flat w-full p-3 text-sm"
             />
           </label>
 
           <button
             type="submit"
             disabled={saving}
-            className="btn-jade px-6 py-2.5 text-sm font-bold cursor-pointer disabled:opacity-50"
+            className="btn-primary px-6 py-2 text-sm font-bold cursor-pointer disabled:opacity-50"
           >
             {saving ? 'جارٍ الحفظ...' : 'حفظ الشركة'}
           </button>
         </form>
       ) : null}
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
         {brands.map((b) => (
-          <div key={b.id} className="clay-surface rounded-[26px] p-4 flex items-center justify-between gap-3">
+          <div key={b.id} className="card-flat p-4 flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
               {b.logoUrl ? (
                 <SmartImage
                   src={b.logoUrl}
                   alt={b.name}
-                  className="w-11 h-11 rounded-xl clay-well p-1 shrink-0"
+                  className="w-10 h-10 rounded border border-[#E2E8F0] bg-[#F4F6F9] p-1 shrink-0"
                   objectFit="contain"
                 />
               ) : (
-                <div className="w-11 h-11 rounded-xl clay-well flex items-center justify-center font-display-latin font-bold text-[#2A7A62] shrink-0">
+                <div className="w-10 h-10 rounded border border-[#E2E8F0] bg-[#E8F1F8] flex items-center justify-center font-latin font-bold text-[#0B3B60] shrink-0">
                   {b.name.slice(0, 1)}
                 </div>
               )}
               <div className="min-w-0">
-                <h4 className="font-bold text-[#232D3C] truncate">
-                  {b.nameAr} <span className="font-latin font-normal text-[#67758B]">({b.name})</span>
+                <h4 className="font-bold text-[#1E293B] truncate">
+                  {b.nameAr} <span className="font-latin font-normal text-[#5B6B7F]">({b.name})</span>
                 </h4>
-                <p className="text-xs text-[#67758B] truncate">
+                <p className="text-xs text-[#5B6B7F] truncate">
                   {b.parentCompanyName || '—'} · ترتيب #{b.sortOrder}
                 </p>
               </div>
@@ -239,7 +239,7 @@ export function AdminBrandsTab({ brands, onChanged, onNotify }: Props) {
                 type="button"
                 onClick={() => openEdit(b)}
                 aria-label={`تعديل ${b.name}`}
-                className="w-9 h-9 rounded-full btn-glossy flex items-center justify-center cursor-pointer"
+                className="btn-outline w-9 h-9 cursor-pointer"
               >
                 <Pencil className="w-4 h-4" />
               </button>
@@ -247,7 +247,7 @@ export function AdminBrandsTab({ brands, onChanged, onNotify }: Props) {
                 type="button"
                 onClick={() => handleDelete(b)}
                 aria-label={`حذف ${b.name}`}
-                className="w-9 h-9 rounded-full btn-glossy flex items-center justify-center text-[#B45345] cursor-pointer"
+                className="btn-outline w-9 h-9 text-[#B42318] cursor-pointer"
               >
                 <Trash2 className="w-4 h-4" />
               </button>

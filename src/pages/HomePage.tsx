@@ -7,12 +7,12 @@ import {
   ChevronLeft,
   ChevronRight,
   Gamepad2,
-  Search,
   Layers,
+  Search,
+  Smartphone,
   Wallet,
 } from 'lucide-react';
 import { PhoneCard } from '../components/PhoneCard';
-import { Reveal } from '../components/Reveal';
 import { SeoHead } from '../components/SeoHead';
 import { SmartImage } from '../components/SmartImage';
 import { useCatalog } from '../context/CatalogContext';
@@ -89,14 +89,13 @@ export function HomePage() {
     const el = carouselRef.current;
     if (!el || latestPhones.length === 0) return;
     const card = el.querySelector<HTMLElement>('[data-carousel-card="true"]');
-    const step = card ? card.offsetWidth + 16 : 300;
+    const step = card ? card.offsetWidth + 16 : 280;
     const nextIdx =
       direction === 'next'
         ? Math.min(latestPhones.length - 1, currentIndex + 1)
         : Math.max(0, currentIndex - 1);
     setCurrentIndex(nextIdx);
-    // In RTL containers scrollLeft goes negative in Chromium/Firefox modern engines
-    el.scrollTo({ left: -nextIdx * step, behavior: 'smooth' });
+    el.scrollTo({ left: -nextIdx * step, behavior: 'auto' });
   };
 
   const handleSearchSubmit = (e: React.FormEvent) => {
@@ -121,6 +120,81 @@ export function HomePage() {
     inLanguage: 'ar',
   };
 
+  const categoryButtons: { id: CategoryPanelId; label: string; icon: typeof Layers }[] = [
+    { id: 'usage', label: 'حسب الاستخدام', icon: Layers },
+    { id: 'price', label: 'حسب السعر', icon: Wallet },
+    { id: 'brand', label: 'حسب الشركة', icon: Smartphone },
+  ];
+
+  const renderCategoryContent = (panelId: CategoryPanelId) => {
+    if (panelId === 'usage') {
+      return (
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          {usageCards.map(({ tag, icon: Icon }) => (
+            <Link
+              key={tag}
+              to={`/brands?usage=${tag}`}
+              className="surface-muted p-4 hover:border-[#0B3B60] transition-colors flex flex-col gap-2"
+            >
+              <span className="w-9 h-9 rounded bg-[#E8F1F8] text-[#0B3B60] inline-flex items-center justify-center">
+                <Icon className="w-4 h-4" />
+              </span>
+              <span className="font-bold text-[#1E293B] text-sm">{USAGE_LABELS[tag]}</span>
+              <span className="text-xs text-[#5B6B7F] leading-relaxed">
+                {USAGE_DESCRIPTIONS[tag]}
+              </span>
+            </Link>
+          ))}
+        </div>
+      );
+    }
+
+    if (panelId === 'price') {
+      return (
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {PRICE_TIERS.map((tier) => (
+            <Link
+              key={tier.id}
+              to={`/brands?tier=${tier.id}`}
+              className="surface-muted p-4 hover:border-[#0B3B60] transition-colors flex flex-col gap-1"
+            >
+              <span className="font-bold text-[#1E293B] text-sm">{tier.label}</span>
+              <span className="text-xs font-bold text-[#0B3B60] tabular-nums">
+                {tier.maxUsd
+                  ? `${formatUsd(tier.minUsd || 1)} – ${formatUsd(tier.maxUsd)}`
+                  : `أكثر من ${formatUsd(tier.minUsd)}`}
+              </span>
+              <span className="text-xs text-[#5B6B7F]">{tier.description}</span>
+            </Link>
+          ))}
+          {settings.exchangeRate ? (
+            <p className="sm:col-span-2 text-xs text-[#5B6B7F] tabular-nums pt-1">
+              سعر الصرف المعتمد حالياً للحساب التقريبي:{' '}
+              {new Intl.NumberFormat('en-US').format(settings.exchangeRate)} ج.س / دولار.
+            </p>
+          ) : null}
+        </div>
+      );
+    }
+
+    return (
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+        {displayBrands.map((b) => (
+          <Link
+            key={b.id}
+            to={`/brands?brand=${encodeURIComponent(b.slug)}`}
+            className="surface-muted p-3 hover:border-[#0B3B60] transition-colors flex flex-col gap-0.5"
+          >
+            <span className="font-bold text-[#0B3B60] font-latin text-sm">{b.name}</span>
+            <span className="text-[11px] text-[#5B6B7F] truncate">
+              {b.parentCompanyName || b.nameAr}
+            </span>
+          </Link>
+        ))}
+      </div>
+    );
+  };
+
   return (
     <>
       <SeoHead
@@ -129,105 +203,150 @@ export function HomePage() {
         jsonLd={jsonLd}
       />
 
-      {/* Hero Section */}
-      <section className="sudnoya-container pt-8 sm:pt-12 pb-10 sm:pb-14">
-        <div className="clay-surface rounded-[38px] px-5 sm:px-10 md:px-14 py-10 sm:py-14 text-center max-w-4xl mx-auto">
-          <h1 className="text-[clamp(2rem,4.8vw,3.4rem)] font-light text-[#232D3C] leading-[1.2] mb-4">
-            اختر هاتفك القادم <span className="font-bold text-[#2A7A62]">بوضوح وهدوء</span>
-          </h1>
-          <p className="text-base sm:text-lg text-[#67758B] max-w-2xl mx-auto leading-relaxed mb-8">
-            دليل سوداني سريع وخفيف لمساعدة الزائر في السودان على فهم المواصفات ومقارنة الهواتف
-            ومتابعة الأسعار التقريبية بالجنيه السوداني.
-          </p>
+      {/* Hero Section — Flat white split layout inspired by reference */}
+      <section className="bg-white py-8 sm:py-12">
+        <div className="sudnoya-container grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-7 space-y-5 text-right">
+            <p className="text-sm font-bold text-[#8C5100] bg-[#FFF3DC] inline-block px-3 py-1 rounded">
+              مرحباً بك في سدنويا
+            </p>
+            <h1 className="text-[clamp(1.85rem,4vw,2.75rem)] font-bold text-[#1E293B] leading-[1.3]">
+              دليلك المبسط لاختيار{' '}
+              <span className="heading-highlight-amber">الهاتف المناسب</span> في السودان
+            </h1>
+            <p className="text-sm sm:text-base text-[#5B6B7F] max-w-xl leading-relaxed">
+              دليل سوداني سريع وخفيف لمساعدة الزائر في السودان على فهم المواصفات ومقارنة الهواتف
+              ومتابعة الأسعار التقريبية بالجنيه السوداني.
+            </p>
 
-          {/* Search Well */}
-          <form onSubmit={handleSearchSubmit} className="relative max-w-xl mx-auto mb-7">
-            <label htmlFor="home-search" className="sr-only">
-              ابحث عن هاتف أو شركة
-            </label>
-            <div className="clay-well rounded-[99px] flex items-center gap-2 pr-4 pl-2 py-1.5">
-              <Search className="w-5 h-5 text-[#67758B] shrink-0" aria-hidden="true" />
-              <input
-                id="home-search"
-                type="search"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="ابحث باسم الهاتف أو الشركة مثل Samsung أو Redmi..."
-                className="w-full bg-transparent text-[#232D3C] placeholder:text-[#67758B] text-sm sm:text-base py-2 focus:outline-none"
-              />
-              <button
-                type="submit"
-                className="btn-glossy px-4 sm:px-5 py-2 text-sm font-semibold shrink-0 cursor-pointer"
-              >
-                بحث
-              </button>
-            </div>
-
-            {searchQuery.trim().length > 0 ? (
-              <div
-                className="mt-3 clay-surface rounded-[26px] p-2 text-right absolute left-0 right-0 z-20"
-                role="region"
-                aria-label="نتائج البحث السريع"
-              >
-                {searchResults.length > 0 ? (
-                  <ul className="divide-y divide-[#232D3C]/8">
-                    {searchResults.map((p) => (
-                      <li key={p.id}>
-                        <Link
-                          to={`/phones/${p.slug}`}
-                          className="flex items-center justify-between gap-3 px-4 py-3 rounded-[18px] hover:bg-[#DCE4F3]/50 transition-colors"
-                        >
-                          <span className="font-semibold text-[#232D3C] font-latin text-sm">
-                            {p.name}
-                          </span>
-                          <span className="text-xs text-[#2A7A62] shrink-0">عرض المواصفات</span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                ) : (
-                  <p className="px-4 py-3 text-sm text-[#67758B]">
-                    لا توجد هواتف معتمدة مطابقة لعبارة «{searchQuery.trim()}».
-                  </p>
-                )}
+            {/* Flat Search Bar */}
+            <form onSubmit={handleSearchSubmit} className="relative max-w-xl">
+              <label htmlFor="home-search" className="sr-only">
+                ابحث عن هاتف أو شركة
+              </label>
+              <div className="flex items-stretch gap-2">
+                <div className="relative flex-1">
+                  <Search
+                    className="w-4 h-4 text-[#5B6B7F] absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                    aria-hidden="true"
+                  />
+                  <input
+                    id="home-search"
+                    type="search"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder="ابحث باسم الهاتف أو الشركة مثل Samsung أو Redmi..."
+                    className="input-flat w-full pr-9 pl-3 py-2.5 text-sm placeholder:text-[#64748B]"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  className="btn-primary px-5 py-2.5 text-sm font-bold shrink-0 cursor-pointer"
+                >
+                  بحث
+                </button>
               </div>
-            ) : null}
-          </form>
 
-          {/* Primary Actions: Solid Jade + Glossy Clay */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5">
-            <Link
-              to="/recommend"
-              className="w-full sm:w-auto btn-jade px-8 py-3.5 text-base font-bold inline-flex items-center justify-center whitespace-nowrap"
-            >
-              رشّح لي هاتفاً
-            </Link>
-            <Link
-              to="/compare"
-              className="w-full sm:w-auto btn-glossy px-8 py-3.5 text-base font-semibold inline-flex items-center justify-center whitespace-nowrap"
-            >
-              قارن الهواتف
-            </Link>
+              {searchQuery.trim().length > 0 ? (
+                <div
+                  className="mt-1.5 card-flat p-1.5 text-right absolute left-0 right-0 z-20"
+                  role="region"
+                  aria-label="نتائج البحث السريع"
+                >
+                  {searchResults.length > 0 ? (
+                    <ul className="divide-y divide-[#E2E8F0]">
+                      {searchResults.map((p) => (
+                        <li key={p.id}>
+                          <Link
+                            to={`/phones/${p.slug}`}
+                            className="flex items-center justify-between gap-3 px-3 py-2.5 hover:bg-[#F4F6F9] rounded"
+                          >
+                            <span className="font-bold text-[#1E293B] font-latin text-sm">
+                              {p.name}
+                            </span>
+                            <span className="text-xs text-[#0B3B60] shrink-0">عرض المواصفات</span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="px-3 py-2.5 text-sm text-[#5B6B7F]">
+                      لا توجد هواتف معتمدة مطابقة لعبارة «{searchQuery.trim()}».
+                    </p>
+                  )}
+                </div>
+              ) : null}
+            </form>
+
+            {/* Two flat buttons matching reference */}
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <Link
+                to="/recommend"
+                className="btn-amber px-6 py-2.5 text-sm font-bold whitespace-nowrap"
+              >
+                رشّح لي هاتفاً
+              </Link>
+              <Link
+                to="/compare"
+                className="btn-outline px-6 py-2.5 text-sm font-bold whitespace-nowrap"
+              >
+                قارن الهواتف
+              </Link>
+            </div>
+          </div>
+
+          <div className="lg:col-span-5">
+            <div className="border border-[#E2E8F0] rounded-lg overflow-hidden bg-[#F4F6F9] aspect-[16/10]">
+              <img
+                src="/src/assets/images/sudnoya_og_banner_1798268764563.jpg"
+                alt="دليل سدنويا لاختيار الهواتف الذكية في السودان"
+                width={640}
+                height={400}
+                className="w-full h-full object-cover"
+                loading="eager"
+              />
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Latest 20 Phones Horizontal Swipe Carousel */}
-      <Reveal>
-        <section className="sudnoya-container py-8 sm:py-10" aria-labelledby="latest-heading">
+      {/* Deep Navy Brand Strip — inspired by ribbon in reference */}
+      <div className="bg-[#0B3B60] text-white border-y border-[#082D49]">
+        <div className="sudnoya-container py-3 flex items-center gap-x-5 gap-y-2 overflow-x-auto no-scrollbar">
+          {displayBrands.map((b, i) => (
+            <div key={b.id} className="flex items-center gap-5 shrink-0">
+              {i > 0 ? (
+                <span className="text-[#F29C1F] font-bold select-none" aria-hidden="true">
+                  +
+                </span>
+              ) : null}
+              <Link
+                to={`/brands?brand=${encodeURIComponent(b.slug)}`}
+                className="text-sm font-bold text-white/95 hover:text-[#F29C1F] whitespace-nowrap font-latin"
+              >
+                {b.name}
+              </Link>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Latest 20 Phones Horizontal Carousel — Light Gray Band */}
+      <section className="bg-[#F4F6F9] border-b border-[#E2E8F0] py-10" aria-labelledby="latest-heading">
+        <div className="sudnoya-container">
           <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
             <div>
-              <h2 id="latest-heading" className="text-2xl sm:text-3xl font-light text-[#232D3C]">
-                أحدث <span className="font-bold">الهواتف</span>
+              <h2 id="latest-heading" className="text-2xl font-bold text-[#1E293B]">
+                أحدث <span className="heading-highlight-navy">الهواتف</span>
               </h2>
-              <p className="text-sm text-[#67758B] mt-1">
-                اسحب أفقياً أو استخدم الأزرار لاستعراض أحدث 20 هاتفاً معتمداً.
+              <p className="text-sm text-[#5B6B7F] mt-1.5">
+                استعرض أحدث 20 هاتفاً معتمداً باستخدام الأسهم أو السحب الأفقي.
               </p>
             </div>
 
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2">
               <span
-                className="clay-well rounded-full px-3.5 py-1.5 text-sm font-bold text-[#232D3C] tabular-nums"
+                className="bg-white border border-[#E2E8F0] rounded px-3 py-1.5 text-xs font-bold text-[#0B3B60] tabular-nums"
                 aria-live="polite"
               >
                 {latestPhones.length > 0
@@ -239,18 +358,18 @@ export function HomePage() {
                 onClick={() => scrollCarousel('prev')}
                 disabled={latestPhones.length === 0 || currentIndex === 0}
                 aria-label="الهاتف السابق"
-                className="w-11 h-11 rounded-full btn-glossy flex items-center justify-center text-[#232D3C] disabled:opacity-45 cursor-pointer"
+                className="w-9 h-9 rounded border border-[#CBD5E1] bg-white hover:border-[#0B3B60] flex items-center justify-center text-[#0B3B60] disabled:opacity-40 cursor-pointer"
               >
-                <ChevronRight className="w-5 h-5" />
+                <ChevronRight className="w-4 h-4" />
               </button>
               <button
                 type="button"
                 onClick={() => scrollCarousel('next')}
                 disabled={latestPhones.length === 0 || currentIndex >= latestPhones.length - 1}
                 aria-label="الهاتف التالي"
-                className="w-11 h-11 rounded-full btn-glossy flex items-center justify-center text-[#232D3C] disabled:opacity-45 cursor-pointer"
+                className="w-9 h-9 rounded border border-[#CBD5E1] bg-white hover:border-[#0B3B60] flex items-center justify-center text-[#0B3B60] disabled:opacity-40 cursor-pointer"
               >
-                <ChevronLeft className="w-5 h-5" />
+                <ChevronLeft className="w-4 h-4" />
               </button>
             </div>
           </div>
@@ -258,17 +377,17 @@ export function HomePage() {
           {loading ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {[1, 2, 3, 4].map((n) => (
-                <div key={n} className="clay-surface rounded-[30px] p-5 h-[320px] animate-pulse">
-                  <div className="clay-well rounded-[22px] h-44 mb-4" />
-                  <div className="h-4 bg-[#DCE4F3] rounded-full w-1/3 mb-3" />
-                  <div className="h-5 bg-[#DCE4F3] rounded-full w-3/4" />
+                <div key={n} className="card-flat p-4 h-[290px]">
+                  <div className="bg-[#F4F6F9] border border-[#E2E8F0] rounded h-40 mb-3" />
+                  <div className="h-3.5 bg-[#E2E8F0] rounded w-1/3 mb-2" />
+                  <div className="h-4 bg-[#E2E8F0] rounded w-3/4" />
                 </div>
               ))}
             </div>
           ) : latestPhones.length > 0 ? (
             <div
               ref={carouselRef}
-              className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-5 pt-2 px-1 no-scrollbar"
+              className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-2 no-scrollbar"
               tabIndex={0}
               aria-label="شريط أحدث الهواتف"
             >
@@ -276,287 +395,175 @@ export function HomePage() {
                 <div
                   key={phone.id}
                   data-carousel-card="true"
-                  className="snap-start shrink-0 w-[84%] sm:w-[46%] lg:w-[29%]"
+                  className="snap-start shrink-0 w-[82%] sm:w-[46%] lg:w-[24%]"
                 >
                   <PhoneCard phone={phone} className="h-full" />
                 </div>
               ))}
             </div>
           ) : (
-            <div className="clay-surface rounded-[32px] p-8 sm:p-10 text-center">
-              <p className="text-lg font-bold text-[#232D3C] mb-2">
+            <div className="card-flat p-8 text-center">
+              <p className="text-base font-bold text-[#0B3B60] mb-1.5">
                 قائمة الهواتف قيد المراجعة والاعتماد
               </p>
-              <p className="text-sm text-[#67758B] max-w-lg mx-auto leading-relaxed">
+              <p className="text-sm text-[#5B6B7F] max-w-lg mx-auto leading-relaxed">
                 لا نعرض أي سعر أو مواصفة غير مؤكدة. ستظهر الهواتف هنا فور اعتمادها من الإدارة، ويمكنك
                 حالياً تصفح الشركات وأدوات المقارنة والترشيح.
               </p>
             </div>
           )}
-        </section>
-      </Reveal>
+        </div>
+      </section>
 
-      {/* Most Requested (Admin manually ordered) */}
-      <Reveal delayMs={60}>
-        <section className="sudnoya-container py-8 sm:py-10" aria-labelledby="featured-heading">
+      {/* Most Requested — White Band */}
+      <section className="bg-white py-10" aria-labelledby="featured-heading">
+        <div className="sudnoya-container">
           <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
             <div>
-              <h2 id="featured-heading" className="text-2xl sm:text-3xl font-light text-[#232D3C]">
-                الأكثر <span className="font-bold">طلباً</span>
+              <h2 id="featured-heading" className="text-2xl font-bold text-[#1E293B]">
+                الأكثر <span className="heading-highlight-amber">طلباً</span>
               </h2>
-              <p className="text-sm text-[#67758B] mt-1">
+              <p className="text-sm text-[#5B6B7F] mt-1.5">
                 اختيارات مرتّبة يدوياً لأكثر الهواتف بحثاً واهتماماً في السودان.
               </p>
             </div>
             <Link
               to="/brands"
-              className="text-sm font-bold text-[#2A7A62] hover:underline whitespace-nowrap"
+              className="text-sm font-bold text-[#0B3B60] hover:underline whitespace-nowrap"
             >
               عرض كل التصنيفات
             </Link>
           </div>
 
           {featuredPhones.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {featuredPhones.map((phone) => (
                 <PhoneCard key={phone.id} phone={phone} />
               ))}
             </div>
           ) : (
-            <div className="clay-soft rounded-[30px] p-7 flex flex-col sm:flex-row items-center justify-between gap-4">
-              <p className="text-sm text-[#67758B] text-center sm:text-right">
+            <div className="surface-muted p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+              <p className="text-sm text-[#5B6B7F] text-center sm:text-right">
                 لم يتم تعيين هواتف في قسم «الأكثر طلباً» بعد. تظهر هنا الأجهزة التي يختارها المشرف
                 ويرتبها يدوياً.
               </p>
               <Link
                 to="/recommend"
-                className="btn-glossy px-5 py-2.5 text-sm font-semibold whitespace-nowrap shrink-0"
+                className="btn-primary px-5 py-2 text-sm font-bold whitespace-nowrap shrink-0"
               >
                 جرّب رشّح لي هاتفاً
               </Link>
             </div>
           )}
-        </section>
-      </Reveal>
+        </div>
+      </section>
 
-      {/* Categories: Expandable panels on desktop, vertical accordion <= 900px */}
-      <Reveal delayMs={100}>
-        <section className="sudnoya-container py-8 sm:py-10" aria-labelledby="categories-heading">
-          <div className="mb-6">
-            <h2 id="categories-heading" className="text-2xl sm:text-3xl font-light text-[#232D3C]">
-              تصفّح حسب <span className="font-bold">التصنيف</span>
+      {/* Categories — Reference-style split selector (desktop) / accordion (mobile) */}
+      <section
+        className="bg-[#F4F6F9] border-y border-[#E2E8F0] py-10"
+        aria-labelledby="categories-heading"
+      >
+        <div className="sudnoya-container">
+          <div className="text-center mb-8">
+            <h2 id="categories-heading" className="text-2xl font-bold text-[#1E293B]">
+              تصفّح حسب <span className="heading-highlight-navy">التصنيف</span>
             </h2>
-            <p className="text-sm text-[#67758B] mt-1">
-              اختر لوحاً للتوسيع والتصفح حسب الاستخدام أو الفئة السعرية أو الشركة.
+            <p className="text-sm text-[#5B6B7F] mt-2">
+              اختر طريقة التصفح المناسبة للوصول السريع إلى الهاتف المطلوب.
             </p>
           </div>
 
-          <div className="flex flex-col min-[901px]:flex-row gap-4">
-            {/* Usage Panel */}
-            <div
-              className={`cat-panel clay-surface rounded-[32px] p-5 sm:p-6 ${
-                activePanel === 'usage' ? 'min-[901px]:flex-[2.4]' : 'min-[901px]:flex-[1]'
-              }`}
-            >
-              <button
-                type="button"
-                onClick={() => setActivePanel('usage')}
-                aria-expanded={activePanel === 'usage'}
-                className="w-full flex items-center justify-between gap-3 text-right cursor-pointer"
-              >
-                <div className="flex items-center gap-3">
-                  <span className="clay-well w-11 h-11 rounded-2xl flex items-center justify-center text-[#2A7A62] shrink-0">
-                    <Layers className="w-5 h-5" />
-                  </span>
-                  <span className="text-lg font-bold text-[#232D3C]">حسب الاستخدام</span>
-                </div>
-                <ChevronDown
-                  className={`w-5 h-5 text-[#67758B] transition-transform min-[901px]:hidden ${
-                    activePanel === 'usage' ? 'rotate-180' : ''
-                  }`}
-                />
-              </button>
-
-              <div
-                className={`mt-5 ${activePanel === 'usage' ? 'block' : 'hidden min-[901px]:block'}`}
-              >
-                {activePanel === 'usage' ? (
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    {usageCards.map(({ tag, icon: Icon }) => (
-                      <Link
-                        key={tag}
-                        to={`/brands?usage=${tag}`}
-                        className="clay-well rounded-[22px] p-4 hover:bg-[#EAF0FA] transition-colors flex flex-col gap-2"
-                      >
-                        <Icon className="w-5 h-5 text-[#2A7A62]" />
-                        <span className="font-bold text-[#232D3C]">{USAGE_LABELS[tag]}</span>
-                        <span className="text-xs text-[#67758B] leading-relaxed">
-                          {USAGE_DESCRIPTIONS[tag]}
-                        </span>
-                      </Link>
-                    ))}
-                  </div>
-                ) : (
-                  <p className="text-sm text-[#67758B]">
-                    كاميرا، ألعاب، بطارية — اضغط لتوسيع الخيارات.
-                  </p>
-                )}
-              </div>
+          {/* Desktop split view matching reference */}
+          <div className="hidden md:grid grid-cols-12 gap-5 items-start">
+            <div className="col-span-4 flex flex-col gap-2.5">
+              {categoryButtons.map(({ id, label, icon: Icon }) => {
+                const active = activePanel === id;
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    onClick={() => setActivePanel(id)}
+                    aria-pressed={active}
+                    className={`w-full px-4 py-3.5 rounded-md border text-right flex items-center justify-between gap-3 cursor-pointer font-bold text-sm transition-colors ${
+                      active
+                        ? 'bg-[#0B3B60] text-white border-[#0B3B60]'
+                        : 'bg-white text-[#1E293B] border-[#E2E8F0] hover:border-[#0B3B60]'
+                    }`}
+                  >
+                    <span className="inline-flex items-center gap-2.5">
+                      <Icon className="w-4 h-4 shrink-0" />
+                      <span>{label}</span>
+                    </span>
+                    <ChevronLeft className="w-4 h-4 shrink-0" />
+                  </button>
+                );
+              })}
             </div>
 
-            {/* Price Panel */}
-            <div
-              className={`cat-panel clay-surface rounded-[32px] p-5 sm:p-6 ${
-                activePanel === 'price' ? 'min-[901px]:flex-[2.4]' : 'min-[901px]:flex-[1]'
-              }`}
-            >
-              <button
-                type="button"
-                onClick={() => setActivePanel('price')}
-                aria-expanded={activePanel === 'price'}
-                className="w-full flex items-center justify-between gap-3 text-right cursor-pointer"
-              >
-                <div className="flex items-center gap-3">
-                  <span className="clay-well w-11 h-11 rounded-2xl flex items-center justify-center text-[#2A7A62] shrink-0">
-                    <Wallet className="w-5 h-5" />
-                  </span>
-                  <span className="text-lg font-bold text-[#232D3C]">حسب السعر</span>
-                </div>
-                <ChevronDown
-                  className={`w-5 h-5 text-[#67758B] transition-transform min-[901px]:hidden ${
-                    activePanel === 'price' ? 'rotate-180' : ''
-                  }`}
-                />
-              </button>
-
-              <div
-                className={`mt-5 ${activePanel === 'price' ? 'block' : 'hidden min-[901px]:block'}`}
-              >
-                {activePanel === 'price' ? (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    {PRICE_TIERS.map((tier) => (
-                      <Link
-                        key={tier.id}
-                        to={`/brands?tier=${tier.id}`}
-                        className="clay-well rounded-[22px] p-4 hover:bg-[#EAF0FA] transition-colors flex flex-col gap-1.5"
-                      >
-                        <span className="font-bold text-[#232D3C]">{tier.label}</span>
-                        <span className="text-xs font-semibold text-[#2A7A62] tabular-nums">
-                          {tier.maxUsd
-                            ? `${formatUsd(tier.minUsd || 1)} – ${formatUsd(tier.maxUsd)}`
-                            : `أكثر من ${formatUsd(tier.minUsd)}`}
-                        </span>
-                        <span className="text-xs text-[#67758B]">{tier.description}</span>
-                      </Link>
-                    ))}
-                    {settings.exchangeRate ? (
-                      <p className="sm:col-span-2 text-xs text-[#67758B] tabular-nums pt-1">
-                        سعر الصرف المعتمد حالياً للحساب التقريبي:{' '}
-                        {new Intl.NumberFormat('en-US').format(settings.exchangeRate)} ج.س / دولار.
-                      </p>
-                    ) : null}
-                  </div>
-                ) : (
-                  <p className="text-sm text-[#67758B]">
-                    اقتصادية، متوسطة، رائدة — اضغط لعرض الفئات.
-                  </p>
-                )}
-              </div>
-            </div>
-
-            {/* Brand Panel */}
-            <div
-              className={`cat-panel clay-surface rounded-[32px] p-5 sm:p-6 ${
-                activePanel === 'brand' ? 'min-[901px]:flex-[2.4]' : 'min-[901px]:flex-[1]'
-              }`}
-            >
-              <button
-                type="button"
-                onClick={() => setActivePanel('brand')}
-                aria-expanded={activePanel === 'brand'}
-                className="w-full flex items-center justify-between gap-3 text-right cursor-pointer"
-              >
-                <div className="flex items-center gap-3">
-                  <span className="clay-well w-11 h-11 rounded-2xl flex items-center justify-center text-[#2A7A62] shrink-0 font-display-latin font-bold text-sm">
-                    {displayBrands.length}
-                  </span>
-                  <span className="text-lg font-bold text-[#232D3C]">حسب الشركة</span>
-                </div>
-                <ChevronDown
-                  className={`w-5 h-5 text-[#67758B] transition-transform min-[901px]:hidden ${
-                    activePanel === 'brand' ? 'rotate-180' : ''
-                  }`}
-                />
-              </button>
-
-              <div
-                className={`mt-5 ${activePanel === 'brand' ? 'block' : 'hidden min-[901px]:block'}`}
-              >
-                {activePanel === 'brand' ? (
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-                    {displayBrands.map((b) => (
-                      <Link
-                        key={b.id}
-                        to={`/brands?brand=${encodeURIComponent(b.slug)}`}
-                        className="clay-well rounded-[20px] p-3 hover:bg-[#EAF0FA] transition-colors flex flex-col gap-1"
-                      >
-                        <span className="font-bold text-[#232D3C] font-latin text-sm">
-                          {b.name}
-                        </span>
-                        <span className="text-[11px] text-[#67758B] truncate">
-                          {b.parentCompanyName || b.nameAr}
-                        </span>
-                      </Link>
-                    ))}
-                  </div>
-                ) : (
-                  <p className="text-sm text-[#67758B]">
-                    Samsung وHonor وXiaomi وHuawei وRealme وTecno وInfinix.
-                  </p>
-                )}
-              </div>
+            <div className="col-span-8 card-flat p-5">
+              {renderCategoryContent(activePanel)}
             </div>
           </div>
-        </section>
-      </Reveal>
 
-      {/* Brand Capsule Badges lifting on hover */}
-      <Reveal delayMs={120}>
-        <section className="sudnoya-container py-8 sm:py-10" aria-labelledby="brands-strip-heading">
-          <h2 id="brands-strip-heading" className="text-xl sm:text-2xl font-light text-[#232D3C] mb-5">
-            الشركات <span className="font-bold">المدعومة</span>
-          </h2>
-          <div className="flex flex-wrap items-center gap-3">
+          {/* Mobile accordion view */}
+          <div className="md:hidden flex flex-col gap-2.5">
+            {categoryButtons.map(({ id, label, icon: Icon }) => {
+              const active = activePanel === id;
+              return (
+                <div key={id} className="card-flat overflow-hidden">
+                  <button
+                    type="button"
+                    onClick={() => setActivePanel(id)}
+                    aria-expanded={active}
+                    className={`w-full px-4 py-3.5 text-right flex items-center justify-between gap-3 cursor-pointer font-bold text-sm ${
+                      active ? 'bg-[#0B3B60] text-white' : 'bg-white text-[#1E293B]'
+                    }`}
+                  >
+                    <span className="inline-flex items-center gap-2.5">
+                      <Icon className="w-4 h-4 shrink-0" />
+                      <span>{label}</span>
+                    </span>
+                    <ChevronDown className={`w-4 h-4 shrink-0 ${active ? 'rotate-180' : ''}`} />
+                  </button>
+                  {active ? <div className="p-4 border-t border-[#E2E8F0]">{renderCategoryContent(id)}</div> : null}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Supported Brands Strip — echoes "شركاؤنا" strip in reference */}
+      <section className="bg-white py-10" aria-labelledby="brands-strip-heading">
+        <div className="sudnoya-container">
+          <div className="text-center mb-6">
+            <h2 id="brands-strip-heading" className="text-xl font-bold text-[#1E293B]">
+              الشركات <span className="heading-highlight-amber">المدعومة</span>
+            </h2>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
             {displayBrands.map((b) => (
               <Link
                 key={b.id}
                 to={`/brands?brand=${encodeURIComponent(b.slug)}`}
-                className="clay-surface clay-badge-lift rounded-[99px] px-5 py-2.5 flex items-center gap-2.5 min-h-[46px]"
+                className="card-flat-hover px-3 py-3.5 flex flex-col items-center justify-center gap-1.5 text-center min-h-[60px]"
               >
                 {b.logoUrl ? (
                   <SmartImage
                     src={b.logoUrl}
                     alt={`شعار ${b.name}`}
-                    className="w-6 h-6 rounded-full"
+                    className="w-7 h-7"
                     objectFit="contain"
                   />
                 ) : null}
-                <span className="font-display-latin font-semibold text-[#232D3C] text-sm whitespace-nowrap">
+                <span className="font-latin font-bold text-[#0B3B60] text-sm whitespace-nowrap">
                   {b.name}
                 </span>
-                {b.parentLogoUrl ? (
-                  <SmartImage
-                    src={b.parentLogoUrl}
-                    alt={`شعار الشركة الأم ${b.parentCompanyName}`}
-                    className="w-4 h-4 rounded-full opacity-75"
-                    objectFit="contain"
-                  />
-                ) : null}
               </Link>
             ))}
           </div>
-        </section>
-      </Reveal>
+        </div>
+      </section>
     </>
   );
 }

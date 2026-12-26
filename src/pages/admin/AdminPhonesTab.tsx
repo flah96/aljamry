@@ -256,7 +256,7 @@ export function AdminPhonesTab({ phones, brands, exchangeRate, onChanged, onNoti
     : null;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
           {(['all', 'draft', 'published'] as const).map((st) => (
@@ -264,8 +264,8 @@ export function AdminPhonesTab({ phones, brands, exchangeRate, onChanged, onNoti
               key={st}
               type="button"
               onClick={() => setFilterStatus(st)}
-              className={`px-4 py-2 rounded-[99px] text-xs font-bold cursor-pointer ${
-                filterStatus === st ? 'btn-jade' : 'btn-glossy text-[#232D3C]'
+              className={`px-4 py-2 text-xs font-bold cursor-pointer ${
+                filterStatus === st ? 'btn-primary' : 'btn-outline'
               }`}
             >
               {st === 'all'
@@ -281,64 +281,63 @@ export function AdminPhonesTab({ phones, brands, exchangeRate, onChanged, onNoti
           type="button"
           onClick={openNew}
           disabled={brands.length === 0}
-          className="btn-jade px-5 py-2.5 text-sm font-bold inline-flex items-center gap-2 cursor-pointer disabled:opacity-50"
+          className="btn-primary px-5 py-2 text-sm font-bold gap-2 cursor-pointer disabled:opacity-50"
         >
           <Plus className="w-4 h-4" />
           إضافة هاتف
         </button>
       </div>
 
-      {/* Form Modal Panel */}
       {editing ? (
         <form
           onSubmit={handleSave}
-          className="clay-surface rounded-[34px] p-5 sm:p-8 space-y-6"
+          className="card-flat p-5 sm:p-6 space-y-5"
         >
-          <div className="flex items-center justify-between pb-3 border-b border-[#232D3C]/10">
-            <h3 className="text-xl font-bold text-[#232D3C]">
+          <div className="flex items-center justify-between pb-3 border-b border-[#E2E8F0]">
+            <h3 className="text-lg font-bold text-[#1E293B]">
               {isNew ? 'إضافة هاتف جديد' : `تعديل: ${editing.name}`}
             </h3>
             <button
               type="button"
               onClick={() => setEditing(null)}
               aria-label="إغلاق النموذج"
-              className="w-10 h-10 rounded-full btn-glossy flex items-center justify-center cursor-pointer"
+              className="btn-outline w-9 h-9 cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            <label className="space-y-1.5">
-              <span className="text-xs font-bold text-[#67758B]">اسم الهاتف *</span>
+            <label className="space-y-1">
+              <span className="text-xs font-bold text-[#5B6B7F]">اسم الهاتف *</span>
               <input
                 type="text"
                 required
                 value={editing.name}
                 onChange={(e) => setEditing({ ...editing, name: e.target.value })}
-                className="w-full clay-well rounded-[16px] px-4 py-2.5 text-sm text-[#232D3C] font-latin"
+                className="input-flat w-full px-3.5 py-2 text-sm font-latin"
               />
             </label>
 
-            <label className="space-y-1.5">
-              <span className="text-xs font-bold text-[#67758B]">الرابط اللطيف (slug)</span>
+            <label className="space-y-1">
+              <span className="text-xs font-bold text-[#5B6B7F]">الرابط اللطيف (slug)</span>
               <input
                 type="text"
                 value={editing.slug}
                 onChange={(e) => setEditing({ ...editing, slug: e.target.value })}
                 placeholder="samsung-galaxy-s25-ultra"
                 dir="ltr"
-                className="w-full clay-well rounded-[16px] px-4 py-2.5 text-sm text-[#232D3C] font-latin"
+                className="input-flat w-full px-3.5 py-2 text-sm font-latin"
               />
             </label>
 
-            <label className="space-y-1.5">
-              <span className="text-xs font-bold text-[#67758B]">الشركة *</span>
+            <label className="space-y-1">
+              <span className="text-xs font-bold text-[#5B6B7F]">الشركة *</span>
               <select
                 required
                 value={editing.brandId}
                 onChange={(e) => setEditing({ ...editing, brandId: e.target.value })}
-                className="w-full clay-well rounded-[16px] px-4 py-2.5 text-sm text-[#232D3C]"
+                className="input-flat w-full px-3.5 py-2 text-sm"
               >
                 {brands.map((b) => (
                   <option key={b.id} value={b.id}>
@@ -348,31 +347,31 @@ export function AdminPhonesTab({ phones, brands, exchangeRate, onChanged, onNoti
               </select>
             </label>
 
-            <label className="space-y-1.5">
-              <span className="text-xs font-bold text-[#67758B]">رمز الموديل</span>
+            <label className="space-y-1">
+              <span className="text-xs font-bold text-[#5B6B7F]">رمز الموديل</span>
               <input
                 type="text"
                 value={editing.modelCode}
                 onChange={(e) => setEditing({ ...editing, modelCode: e.target.value })}
                 dir="ltr"
-                className="w-full clay-well rounded-[16px] px-4 py-2.5 text-sm text-[#232D3C] font-latin"
+                className="input-flat w-full px-3.5 py-2 text-sm font-latin"
               />
             </label>
 
-            <label className="space-y-1.5">
-              <span className="text-xs font-bold text-[#67758B]">سنة الإصدار</span>
+            <label className="space-y-1">
+              <span className="text-xs font-bold text-[#5B6B7F]">سنة الإصدار</span>
               <input
                 type="number"
                 min="2015"
                 max="2040"
                 value={editing.releaseYear}
                 onChange={(e) => setEditing({ ...editing, releaseYear: e.target.value })}
-                className="w-full clay-well rounded-[16px] px-4 py-2.5 text-sm text-[#232D3C] tabular-nums"
+                className="input-flat w-full px-3.5 py-2 text-sm tabular-nums"
               />
             </label>
 
-            <label className="space-y-1.5">
-              <span className="text-xs font-bold text-[#67758B]">الحالة</span>
+            <label className="space-y-1">
+              <span className="text-xs font-bold text-[#5B6B7F]">الحالة</span>
               <select
                 value={editing.status}
                 onChange={(e) =>
@@ -381,7 +380,7 @@ export function AdminPhonesTab({ phones, brands, exchangeRate, onChanged, onNoti
                     status: e.target.value === 'published' ? 'published' : 'draft',
                   })
                 }
-                className="w-full clay-well rounded-[16px] px-4 py-2.5 text-sm font-bold text-[#232D3C]"
+                className="input-flat w-full px-3.5 py-2 text-sm font-bold"
               >
                 <option value="draft">مسودة (مخفي عن الزوار)</option>
                 <option value="published">منشور (ظاهر للزوار)</option>
@@ -389,33 +388,32 @@ export function AdminPhonesTab({ phones, brands, exchangeRate, onChanged, onNoti
             </label>
           </div>
 
-          {/* Featured ordering & Usage tags */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="clay-well rounded-[22px] p-4 space-y-3">
-              <label className="flex items-center gap-2.5 text-sm font-bold text-[#232D3C] cursor-pointer">
+            <div className="surface-muted p-4 space-y-3">
+              <label className="flex items-center gap-2.5 text-sm font-bold text-[#1E293B] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={editing.isFeatured}
                   onChange={(e) => setEditing({ ...editing, isFeatured: e.target.checked })}
-                  className="w-4 h-4 accent-[#2A7A62]"
+                  className="w-4 h-4 accent-[#0B3B60]"
                 />
                 <span>إظهار في قسم «الأكثر طلباً»</span>
               </label>
               <label className="flex items-center gap-3">
-                <span className="text-xs text-[#67758B] shrink-0">ترتيب العرض اليدوي</span>
+                <span className="text-xs text-[#5B6B7F] shrink-0">ترتيب العرض اليدوي</span>
                 <input
                   type="number"
                   min="0"
                   max="10000"
                   value={editing.featuredOrder}
                   onChange={(e) => setEditing({ ...editing, featuredOrder: e.target.value })}
-                  className="w-28 rounded-[12px] bg-[#F3F6FD] px-3 py-1.5 text-sm text-[#232D3C] tabular-nums"
+                  className="input-flat w-28 px-3 py-1.5 text-sm tabular-nums"
                 />
               </label>
             </div>
 
-            <div className="clay-well rounded-[22px] p-4 space-y-2.5">
-              <span className="text-xs font-bold text-[#67758B] block">تصنيف الاستخدام</span>
+            <div className="surface-muted p-4 space-y-2.5">
+              <span className="text-xs font-bold text-[#5B6B7F] block">تصنيف الاستخدام</span>
               <div className="flex flex-wrap gap-2">
                 {(['camera', 'gaming', 'battery', 'daily'] as UsageTag[]).map((tag) => {
                   const active = editing.usageTags.includes(tag);
@@ -424,8 +422,8 @@ export function AdminPhonesTab({ phones, brands, exchangeRate, onChanged, onNoti
                       key={tag}
                       type="button"
                       onClick={() => toggleUsage(tag)}
-                      className={`px-3.5 py-1.5 rounded-[99px] text-xs font-bold cursor-pointer ${
-                        active ? 'btn-jade' : 'bg-[#F3F6FD] text-[#67758B]'
+                      className={`px-3.5 py-1.5 text-xs font-bold cursor-pointer ${
+                        active ? 'btn-primary' : 'btn-outline'
                       }`}
                     >
                       {USAGE_LABELS[tag]}
@@ -436,24 +434,23 @@ export function AdminPhonesTab({ phones, brands, exchangeRate, onChanged, onNoti
             </div>
           </div>
 
-          {/* Pricing Box */}
-          <div className="clay-soft rounded-[26px] p-5 space-y-4">
+          <div className="surface-muted p-4 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h4 className="text-base font-bold text-[#232D3C]">التسعير بالجنيه السوداني</h4>
-              <span className="text-sm font-bold text-[#2A7A62] tabular-nums">
+              <h4 className="text-sm font-bold text-[#1E293B]">التسعير بالجنيه السوداني</h4>
+              <span className="text-sm font-bold text-[#0B3B60] tabular-nums">
                 معاينة السعر المعروض: {formatSdg(previewSdg)}
               </span>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
               <label className="space-y-1">
-                <span className="text-xs text-[#67758B]">مصدر السعر</span>
+                <span className="text-xs text-[#5B6B7F]">مصدر السعر</span>
                 <select
                   value={editing.priceSource}
                   onChange={(e) =>
                     setEditing({ ...editing, priceSource: e.target.value as PriceSource })
                   }
-                  className="w-full clay-well rounded-[14px] px-3 py-2 text-sm text-[#232D3C]"
+                  className="input-flat w-full px-3 py-2 text-sm"
                 >
                   <option value="none">غير محدد</option>
                   <option value="auto">محسوب (دولار × سعر الصرف)</option>
@@ -462,47 +459,46 @@ export function AdminPhonesTab({ phones, brands, exchangeRate, onChanged, onNoti
               </label>
 
               <label className="space-y-1">
-                <span className="text-xs text-[#67758B]">السعر بالدولار ($)</span>
+                <span className="text-xs text-[#5B6B7F]">السعر بالدولار ($)</span>
                 <input
                   type="number"
                   min="0"
                   step="any"
                   value={editing.usdPrice}
                   onChange={(e) => setEditing({ ...editing, usdPrice: e.target.value })}
-                  className="w-full clay-well rounded-[14px] px-3 py-2 text-sm text-[#232D3C] tabular-nums"
+                  className="input-flat w-full px-3 py-2 text-sm tabular-nums"
                 />
               </label>
 
               <label className="space-y-1">
-                <span className="text-xs text-[#67758B]">سعر يدوي بالجنيه (SDG)</span>
+                <span className="text-xs text-[#5B6B7F]">سعر يدوي بالجنيه (SDG)</span>
                 <input
                   type="number"
                   min="0"
                   step="any"
                   value={editing.manualSdgPrice}
                   onChange={(e) => setEditing({ ...editing, manualSdgPrice: e.target.value })}
-                  className="w-full clay-well rounded-[14px] px-3 py-2 text-sm text-[#232D3C] tabular-nums"
+                  className="input-flat w-full px-3 py-2 text-sm tabular-nums"
                 />
               </label>
 
               <label className="space-y-1">
-                <span className="text-xs text-[#67758B]">ملاحظة سجل السعر</span>
+                <span className="text-xs text-[#5B6B7F]">ملاحظة سجل السعر</span>
                 <input
                   type="text"
                   value={editing.priceNote}
                   onChange={(e) => setEditing({ ...editing, priceNote: e.target.value })}
                   placeholder="مثال: تحديث السوق"
-                  className="w-full clay-well rounded-[14px] px-3 py-2 text-sm text-[#232D3C]"
+                  className="input-flat w-full px-3 py-2 text-sm"
                 />
               </label>
             </div>
           </div>
 
-          {/* Images */}
           <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
             <div className="md:col-span-8 space-y-3">
               <label className="space-y-1 block">
-                <span className="text-xs font-bold text-[#67758B]">
+                <span className="text-xs font-bold text-[#5B6B7F]">
                   روابط الصور (https:// فقط — رابط واحد في كل سطر، حتى 6 صور)
                 </span>
                 <textarea
@@ -511,20 +507,20 @@ export function AdminPhonesTab({ phones, brands, exchangeRate, onChanged, onNoti
                   value={editing.imagesText}
                   onChange={(e) => setEditing({ ...editing, imagesText: e.target.value })}
                   placeholder="https://i.ibb.co/..."
-                  className="w-full clay-well rounded-[18px] p-3.5 text-sm font-latin text-[#232D3C]"
+                  className="input-flat w-full p-3 text-sm font-latin"
                 />
               </label>
               <label className="space-y-1 block">
-                <span className="text-xs font-bold text-[#67758B]">وصف الصورة (alt)</span>
+                <span className="text-xs font-bold text-[#5B6B7F]">وصف الصورة (alt)</span>
                 <input
                   type="text"
                   value={editing.imageAlt}
                   onChange={(e) => setEditing({ ...editing, imageAlt: e.target.value })}
-                  className="w-full clay-well rounded-[14px] px-4 py-2 text-sm text-[#232D3C]"
+                  className="input-flat w-full px-3.5 py-2 text-sm"
                 />
               </label>
             </div>
-            <div className="md:col-span-4 clay-well rounded-[20px] overflow-hidden aspect-[4/3]">
+            <div className="md:col-span-4 border border-[#E2E8F0] bg-[#F4F6F9] rounded overflow-hidden aspect-[4/3]">
               <SmartImage
                 src={parseCsvLines(editing.imagesText, 1, 500)[0] || FALLBACK_PHONE_IMAGE}
                 alt="معاينة صورة الهاتف"
@@ -533,24 +529,22 @@ export function AdminPhonesTab({ phones, brands, exchangeRate, onChanged, onNoti
             </div>
           </div>
 
-          {/* Summary */}
           <label className="space-y-1.5 block">
-            <span className="text-xs font-bold text-[#67758B]">ملخص قصير عن الهاتف</span>
+            <span className="text-xs font-bold text-[#5B6B7F]">ملخص قصير عن الهاتف</span>
             <textarea
               rows={3}
               value={editing.summary}
               onChange={(e) => setEditing({ ...editing, summary: e.target.value })}
-              className="w-full clay-well rounded-[18px] p-3.5 text-sm text-[#232D3C]"
+              className="input-flat w-full p-3 text-sm"
             />
           </label>
 
-          {/* Full Specs */}
           <div className="space-y-3">
-            <h4 className="text-base font-bold text-[#232D3C]">المواصفات الكاملة</h4>
+            <h4 className="text-sm font-bold text-[#1E293B]">المواصفات الكاملة</h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
               {SPEC_LABELS.map(({ key, label }) => (
                 <label key={key} className="space-y-1">
-                  <span className="text-xs text-[#67758B]">{label}</span>
+                  <span className="text-xs text-[#5B6B7F]">{label}</span>
                   <input
                     type="text"
                     value={editing.specs[key] || ''}
@@ -560,39 +554,37 @@ export function AdminPhonesTab({ phones, brands, exchangeRate, onChanged, onNoti
                         specs: { ...editing.specs, [key]: e.target.value },
                       })
                     }
-                    className="w-full clay-well rounded-[14px] px-3 py-2 text-sm text-[#232D3C]"
+                    className="input-flat w-full px-3 py-2 text-sm"
                   />
                 </label>
               ))}
             </div>
           </div>
 
-          {/* Pros & Cons */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <label className="space-y-1">
-              <span className="text-xs font-bold text-[#67758B]">المميزات (ميزة في كل سطر)</span>
+              <span className="text-xs font-bold text-[#5B6B7F]">المميزات (ميزة في كل سطر)</span>
               <textarea
                 rows={4}
                 value={editing.prosText}
                 onChange={(e) => setEditing({ ...editing, prosText: e.target.value })}
-                className="w-full clay-well rounded-[18px] p-3.5 text-sm text-[#232D3C]"
+                className="input-flat w-full p-3 text-sm"
               />
             </label>
             <label className="space-y-1">
-              <span className="text-xs font-bold text-[#67758B]">العيوب (عيب في كل سطر)</span>
+              <span className="text-xs font-bold text-[#5B6B7F]">العيوب (عيب في كل سطر)</span>
               <textarea
                 rows={4}
                 value={editing.consText}
                 onChange={(e) => setEditing({ ...editing, consText: e.target.value })}
-                className="w-full clay-well rounded-[18px] p-3.5 text-sm text-[#232D3C]"
+                className="input-flat w-full p-3 text-sm"
               />
             </label>
           </div>
 
-          {/* Alternatives */}
           {phones.length > 1 ? (
             <div className="space-y-2">
-              <span className="text-xs font-bold text-[#67758B] block">
+              <span className="text-xs font-bold text-[#5B6B7F] block">
                 البدائل المقترحة (حتى 6 هواتف)
               </span>
               <div className="flex flex-wrap gap-2">
@@ -606,8 +598,8 @@ export function AdminPhonesTab({ phones, brands, exchangeRate, onChanged, onNoti
                         key={p.id}
                         type="button"
                         onClick={() => toggleAlt(p.id)}
-                        className={`px-3 py-1.5 rounded-[99px] text-xs font-latin font-medium cursor-pointer ${
-                          selected ? 'btn-jade' : 'bg-[#DCE4F3] text-[#232D3C]'
+                        className={`px-3 py-1.5 text-xs font-latin font-bold cursor-pointer ${
+                          selected ? 'btn-primary' : 'btn-outline'
                         }`}
                       >
                         {p.name}
@@ -622,14 +614,14 @@ export function AdminPhonesTab({ phones, brands, exchangeRate, onChanged, onNoti
             <button
               type="submit"
               disabled={saving}
-              className="btn-jade px-7 py-3 text-sm font-bold cursor-pointer disabled:opacity-50"
+              className="btn-primary px-6 py-2.5 text-sm font-bold cursor-pointer disabled:opacity-50"
             >
               {saving ? 'جارٍ الحفظ...' : 'حفظ الهاتف'}
             </button>
             <button
               type="button"
               onClick={() => setEditing(null)}
-              className="btn-glossy px-6 py-3 text-sm font-semibold cursor-pointer"
+              className="btn-outline px-5 py-2.5 text-sm font-bold cursor-pointer"
             >
               إلغاء
             </button>
@@ -637,17 +629,16 @@ export function AdminPhonesTab({ phones, brands, exchangeRate, onChanged, onNoti
         </form>
       ) : null}
 
-      {/* Price History Viewer */}
       {historyPhone ? (
-        <div className="clay-surface rounded-[30px] p-6 space-y-4">
+        <div className="card-flat p-5 space-y-3">
           <div className="flex items-center justify-between">
-            <h3 className="text-lg font-bold text-[#232D3C]">
+            <h3 className="text-base font-bold text-[#1E293B]">
               سجل أسعار <span className="font-latin">{historyPhone.name}</span>
             </h3>
             <button
               type="button"
               onClick={() => setHistoryPhone(null)}
-              className="w-9 h-9 rounded-full btn-glossy flex items-center justify-center cursor-pointer"
+              className="btn-outline w-9 h-9 cursor-pointer"
               aria-label="إغلاق السجل"
             >
               <X className="w-4 h-4" />
@@ -658,36 +649,35 @@ export function AdminPhonesTab({ phones, brands, exchangeRate, onChanged, onNoti
               {historyEntries.map((h) => (
                 <div
                   key={h.id}
-                  className="clay-well rounded-[16px] px-4 py-3 flex flex-wrap items-center justify-between gap-2 tabular-nums"
+                  className="surface-muted px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 tabular-nums"
                 >
-                  <span className="font-bold text-[#232D3C]">{formatSdg(h.computedSdgPrice)}</span>
-                  <span className="text-xs text-[#67758B]">
+                  <span className="font-bold text-[#0B3B60]">{formatSdg(h.computedSdgPrice)}</span>
+                  <span className="text-xs text-[#5B6B7F]">
                     {h.priceSource === 'manual' ? 'يدوي' : h.usdPrice ? formatUsd(h.usdPrice) : '—'}
                     {h.exchangeRate ? ` × ${formatNumber(h.exchangeRate)}` : ''}
                   </span>
-                  <span className="text-xs text-[#67758B]">{h.note || '—'}</span>
-                  <span className="text-xs text-[#67758B]">{formatArabicDate(h.recordedAt)}</span>
+                  <span className="text-xs text-[#5B6B7F]">{h.note || '—'}</span>
+                  <span className="text-xs text-[#5B6B7F]">{formatArabicDate(h.recordedAt)}</span>
                 </div>
               ))}
             </div>
           ) : (
-            <p className="text-sm text-[#67758B]">لا توجد إدخالات مسجلة لهذا الهاتف بعد.</p>
+            <p className="text-sm text-[#5B6B7F]">لا توجد إدخالات مسجلة لهذا الهاتف بعد.</p>
           )}
         </div>
       ) : null}
 
-      {/* List */}
-      <div className="space-y-3">
+      <div className="space-y-2.5">
         {visiblePhones.map((p) => {
           const brand = brands.find((b) => b.id === p.brandId);
           const sdg = computePhoneSdgPrice(p, exchangeRate);
           return (
             <div
               key={p.id}
-              className="clay-surface rounded-[26px] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+              className="card-flat p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
             >
-              <div className="flex items-center gap-3.5 min-w-0">
-                <div className="clay-well w-16 h-12 rounded-[14px] overflow-hidden shrink-0">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="border border-[#E2E8F0] bg-[#F4F6F9] w-14 h-11 rounded overflow-hidden shrink-0">
                   <SmartImage
                     src={p.images[0] || FALLBACK_PHONE_IMAGE}
                     alt={p.name}
@@ -695,13 +685,13 @@ export function AdminPhonesTab({ phones, brands, exchangeRate, onChanged, onNoti
                   />
                 </div>
                 <div className="min-w-0">
-                  <h4 className="font-bold text-[#232D3C] font-latin text-base truncate">
+                  <h4 className="font-bold text-[#1E293B] font-latin text-sm sm:text-base truncate">
                     {p.name}
                   </h4>
-                  <p className="text-xs text-[#67758B] flex flex-wrap items-center gap-2 tabular-nums">
+                  <p className="text-xs text-[#5B6B7F] flex flex-wrap items-center gap-2 tabular-nums">
                     <span>{brand?.nameAr || p.brandId}</span>
                     <span aria-hidden="true">·</span>
-                    <span className={p.status === 'published' ? 'text-[#2A7A62] font-bold' : ''}>
+                    <span className={p.status === 'published' ? 'text-[#0B3B60] font-bold' : ''}>
                       {p.status === 'published' ? 'منشور' : 'مسودة'}
                     </span>
                     <span aria-hidden="true">·</span>
@@ -709,7 +699,7 @@ export function AdminPhonesTab({ phones, brands, exchangeRate, onChanged, onNoti
                     {p.isFeatured ? (
                       <>
                         <span aria-hidden="true">·</span>
-                        <span className="text-[#2A7A62]">مميّز #{p.featuredOrder}</span>
+                        <span className="text-[#8C5100] font-bold">مميّز #{p.featuredOrder}</span>
                       </>
                     ) : null}
                   </p>
@@ -723,7 +713,7 @@ export function AdminPhonesTab({ phones, brands, exchangeRate, onChanged, onNoti
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`معاينة ${p.name}`}
-                    className="w-10 h-10 rounded-full btn-glossy flex items-center justify-center text-[#232D3C]"
+                    className="btn-outline w-9 h-9"
                   >
                     <Eye className="w-4 h-4" />
                   </a>
@@ -732,7 +722,7 @@ export function AdminPhonesTab({ phones, brands, exchangeRate, onChanged, onNoti
                   type="button"
                   onClick={() => openHistory(p)}
                   aria-label={`سجل أسعار ${p.name}`}
-                  className="w-10 h-10 rounded-full btn-glossy flex items-center justify-center text-[#232D3C] cursor-pointer"
+                  className="btn-outline w-9 h-9 cursor-pointer"
                 >
                   <History className="w-4 h-4" />
                 </button>
@@ -740,7 +730,7 @@ export function AdminPhonesTab({ phones, brands, exchangeRate, onChanged, onNoti
                   type="button"
                   onClick={() => openEdit(p)}
                   aria-label={`تعديل ${p.name}`}
-                  className="w-10 h-10 rounded-full btn-glossy flex items-center justify-center text-[#232D3C] cursor-pointer"
+                  className="btn-outline w-9 h-9 cursor-pointer"
                 >
                   <Pencil className="w-4 h-4" />
                 </button>
@@ -748,7 +738,7 @@ export function AdminPhonesTab({ phones, brands, exchangeRate, onChanged, onNoti
                   type="button"
                   onClick={() => handleDelete(p)}
                   aria-label={`حذف ${p.name}`}
-                  className="w-10 h-10 rounded-full btn-glossy flex items-center justify-center text-[#B45345] cursor-pointer"
+                  className="btn-outline w-9 h-9 text-[#B42318] cursor-pointer"
                 >
                   <Trash2 className="w-4 h-4" />
                 </button>
@@ -758,7 +748,7 @@ export function AdminPhonesTab({ phones, brands, exchangeRate, onChanged, onNoti
         })}
 
         {visiblePhones.length === 0 ? (
-          <div className="clay-soft rounded-[28px] p-8 text-center text-sm text-[#67758B]">
+          <div className="surface-muted p-8 text-center text-sm text-[#5B6B7F]">
             لا توجد هواتف في هذا العرض.
           </div>
         ) : null}

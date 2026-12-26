@@ -16,11 +16,11 @@ export function ScrollTopButton() {
   return (
     <button
       type="button"
-      onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+      onClick={() => window.scrollTo({ top: 0 })}
       aria-label="العودة إلى الأعلى"
-      className="fixed bottom-5 right-5 z-30 w-12 h-12 rounded-full btn-jade flex items-center justify-center cursor-pointer"
+      className="fixed bottom-4 right-4 z-30 w-10 h-10 rounded bg-[#0B3B60] hover:bg-[#082D49] text-white border border-white/20 flex items-center justify-center cursor-pointer"
     >
-      <ArrowUp className="w-5 h-5" />
+      <ArrowUp className="w-4 h-4" />
     </button>
   );
 }

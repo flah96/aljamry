@@ -27,28 +27,28 @@ export function AppsPage() {
         description="مجموعة منتقاة من التطبيقات المفيدة والسريعة للعمل اليومي والتصوير وتوفير البيانات على الهواتف الذكية."
       />
 
-      <div className="sudnoya-container py-8 sm:py-10 space-y-8">
-        <header className="clay-surface rounded-[34px] p-6 sm:p-9">
-          <nav aria-label="مسار التنقل" className="text-xs text-[#67758B] mb-2 flex items-center gap-2">
-            <Link to="/" className="hover:text-[#232D3C]">الرئيسية</Link>
+      <div className="bg-[#F4F6F9] border-b border-[#E2E8F0] py-8">
+        <div className="sudnoya-container">
+          <nav aria-label="مسار التنقل" className="text-xs text-[#5B6B7F] mb-2 flex items-center gap-2">
+            <Link to="/" className="hover:text-[#0B3B60]">الرئيسية</Link>
             <span aria-hidden="true">/</span>
-            <span className="text-[#232D3C] font-medium">أفضل التطبيقات</span>
+            <span className="text-[#1E293B] font-medium">أفضل التطبيقات</span>
           </nav>
-          <h1 className="text-3xl sm:text-4xl font-light text-[#232D3C] mb-2">
-            أفضل <span className="font-bold">التطبيقات</span>
+          <h1 className="text-2xl sm:text-3xl font-bold text-[#1E293B] mb-2">
+            أفضل <span className="heading-highlight-navy">التطبيقات</span>
           </h1>
-          <p className="text-sm sm:text-base text-[#67758B] max-w-2xl leading-relaxed">
+          <p className="text-sm text-[#5B6B7F] max-w-2xl leading-relaxed">
             ترشيحات لتطبيقات عملية وموثوقة بروابطها الرسمية فقط.
           </p>
 
           {categories.length > 0 ? (
-            <div className="mt-5 flex flex-wrap gap-2">
+            <div className="mt-4 flex flex-wrap gap-2">
               <button
                 type="button"
                 onClick={() => setSelectedCategory('')}
                 aria-pressed={!selectedCategory}
-                className={`px-4 py-2 rounded-[99px] text-xs font-bold cursor-pointer ${
-                  !selectedCategory ? 'btn-jade' : 'btn-glossy text-[#232D3C]'
+                className={`px-4 py-1.5 text-xs font-bold cursor-pointer ${
+                  !selectedCategory ? 'btn-primary' : 'btn-outline'
                 }`}
               >
                 الكل
@@ -59,8 +59,8 @@ export function AppsPage() {
                   type="button"
                   onClick={() => setSelectedCategory(cat === selectedCategory ? '' : cat)}
                   aria-pressed={cat === selectedCategory}
-                  className={`px-4 py-2 rounded-[99px] text-xs font-bold cursor-pointer ${
-                    cat === selectedCategory ? 'btn-jade' : 'btn-glossy text-[#232D3C]'
+                  className={`px-4 py-1.5 text-xs font-bold cursor-pointer ${
+                    cat === selectedCategory ? 'btn-primary' : 'btn-outline'
                   }`}
                 >
                   {cat}
@@ -68,25 +68,27 @@ export function AppsPage() {
               ))}
             </div>
           ) : null}
-        </header>
+        </div>
+      </div>
 
+      <div className="sudnoya-container py-8">
         {loading ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {[1, 2, 3].map((n) => (
-              <div key={n} className="clay-surface rounded-[30px] p-6 h-52 animate-pulse" />
+              <div key={n} className="card-flat p-5 h-44" />
             ))}
           </div>
         ) : visibleApps.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {visibleApps.map((app) => {
               const safeUrl = safeExternalHref(app.officialUrl);
               return (
                 <article
                   key={app.id}
-                  className="clay-surface clay-interactive rounded-[30px] p-5 flex flex-col gap-4"
+                  className="card-flat-hover p-5 flex flex-col gap-3.5"
                 >
-                  <div className="flex items-center gap-3.5">
-                    <div className="clay-well w-14 h-14 rounded-[18px] overflow-hidden shrink-0">
+                  <div className="flex items-center gap-3">
+                    <div className="border border-[#E2E8F0] bg-[#F4F6F9] w-12 h-12 rounded overflow-hidden shrink-0">
                       <SmartImage
                         src={app.iconUrl || FALLBACK_APP_IMAGE}
                         alt={`أيقونة ${app.name}`}
@@ -95,19 +97,15 @@ export function AppsPage() {
                       />
                     </div>
                     <div className="min-w-0">
-                      <h2 className="text-lg font-bold text-[#232D3C] truncate">{app.name}</h2>
-                      <p className="text-xs text-[#67758B]">
+                      <h2 className="text-base font-bold text-[#1E293B] truncate">{app.name}</h2>
+                      <p className="text-xs text-[#5B6B7F]">
                         {app.category}
                         <span aria-hidden="true" className="mx-1.5">·</span>
-                        <span>
-                          {app.platform === 'Both'
-                            ? 'Android وiOS'
-                            : app.platform}
-                        </span>
+                        <span>{app.platform === 'Both' ? 'Android وiOS' : app.platform}</span>
                       </p>
                     </div>
                   </div>
-                  <p className="text-sm text-[#232D3C]/85 leading-relaxed flex-1">
+                  <p className="text-sm text-[#334155] leading-relaxed flex-1">
                     {app.description}
                   </p>
                   {safeUrl ? (
@@ -115,7 +113,7 @@ export function AppsPage() {
                       href={safeUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn-glossy px-4 py-2.5 text-xs font-bold inline-flex items-center justify-center gap-1.5 self-start"
+                      className="btn-outline px-4 py-2 text-xs font-bold gap-1.5 self-start"
                     >
                       <span>الموقع الرسمي</span>
                       <ExternalLink className="w-3.5 h-3.5" />
@@ -126,9 +124,9 @@ export function AppsPage() {
             })}
           </div>
         ) : (
-          <div className="clay-surface rounded-[32px] p-10 text-center">
-            <p className="text-lg font-bold text-[#232D3C] mb-2">لا توجد تطبيقات منشورة بعد</p>
-            <p className="text-sm text-[#67758B]">
+          <div className="surface-muted p-8 text-center">
+            <p className="text-base font-bold text-[#0B3B60] mb-1.5">لا توجد تطبيقات منشورة بعد</p>
+            <p className="text-sm text-[#5B6B7F]">
               تُضاف التطبيقات وتُعتمد من لوحة الإدارة لتظهر هنا.
             </p>
           </div>

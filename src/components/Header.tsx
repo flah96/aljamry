@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X } from 'lucide-react';
+import { Menu, Smartphone, X } from 'lucide-react';
 import { useCompare } from '../context/CompareContext';
 
 const NAV_LINKS = [
@@ -14,15 +14,7 @@ const NAV_LINKS = [
 export function Header() {
   const location = useLocation();
   const { compareIds } = useCompare();
-  const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 18);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   useEffect(() => {
     setMenuOpen(false);
@@ -44,25 +36,24 @@ export function Header() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 pt-3 pb-2 px-3 sm:px-6 pointer-events-none">
-        <div
-          className={`pointer-events-auto max-w-[1180px] mx-auto rounded-[99px] px-4 sm:px-6 h-[60px] flex items-center justify-between gap-4 sm:gap-8 transition-all duration-300 ${
-            scrolled ? 'clay-glass clay-glass-scrolled' : 'clay-glass'
-          }`}
-        >
-          {/* Zone 1: Brand wordmark on the right (RTL start) */}
+      <header className="bg-white border-b border-[#E2E8F0] sticky top-0 z-40">
+        <div className="sudnoya-container h-[64px] flex items-center justify-between gap-4">
+          {/* Logo on right (RTL start) */}
           <Link
             to="/"
-            className="text-xl font-bold text-[#232D3C] whitespace-nowrap shrink-0 flex items-center gap-2 focus-visible:rounded-full"
+            className="flex items-center gap-2 text-xl font-bold text-[#0B3B60] whitespace-nowrap shrink-0"
             aria-label="سدنويا — الرئيسية"
           >
+            <span className="w-8 h-8 rounded bg-[#0B3B60] text-white inline-flex items-center justify-center">
+              <Smartphone className="w-4 h-4" />
+            </span>
             <span>سدنويا</span>
           </Link>
 
-          {/* Zone 2: Clean single-line navigation links */}
+          {/* Center navigation */}
           <nav
             aria-label="التنقل الرئيسي"
-            className="hidden md:flex items-center gap-6 text-[15px] font-medium text-[#67758B]"
+            className="hidden md:flex items-center gap-6 text-[15px] font-medium text-[#475569]"
           >
             {NAV_LINKS.map((item) => {
               const active =
@@ -76,13 +67,13 @@ export function Header() {
                   aria-current={active ? 'page' : undefined}
                   className={`whitespace-nowrap shrink-0 py-1 border-b-2 transition-colors ${
                     active
-                      ? 'text-[#232D3C] border-[#2A7A62] font-semibold'
-                      : 'border-transparent hover:text-[#232D3C] hover:border-[#7CCFB0]'
+                      ? 'text-[#0B3B60] border-[#F29C1F] font-bold'
+                      : 'border-transparent hover:text-[#0B3B60] hover:border-[#CBD5E1]'
                   }`}
                 >
                   {item.label}
                   {isCompare ? (
-                    <span className="mr-1.5 text-xs text-[#2A7A62] tabular-nums font-bold">
+                    <span className="mr-1 text-xs text-[#0B3B60] tabular-nums font-bold">
                       ({compareIds.length})
                     </span>
                   ) : null}
@@ -91,11 +82,11 @@ export function Header() {
             })}
           </nav>
 
-          {/* Zone 3: Single primary action (desktop) + mobile menu toggle */}
+          {/* Left action button + mobile toggle */}
           <div className="flex items-center gap-2 shrink-0">
             <Link
               to="/recommend"
-              className="hidden md:inline-flex items-center justify-center btn-jade px-5 py-2 text-sm font-bold whitespace-nowrap shrink-0"
+              className="hidden md:inline-flex btn-primary px-5 py-2 text-sm font-bold whitespace-nowrap"
             >
               رشّح لي هاتفاً
             </Link>
@@ -105,7 +96,7 @@ export function Header() {
               aria-label="فتح القائمة"
               aria-expanded={menuOpen}
               aria-controls="mobile-nav-drawer"
-              className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-full btn-glossy text-[#232D3C] cursor-pointer"
+              className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-[#CBD5E1] bg-white text-[#0B3B60] cursor-pointer"
             >
               <Menu className="w-5 h-5" />
             </button>
@@ -113,37 +104,36 @@ export function Header() {
         </div>
       </header>
 
-      {/* Mobile Side Drawer with backdrop dismiss */}
       {menuOpen ? (
         <div className="fixed inset-0 z-50 md:hidden" role="dialog" aria-modal="true" aria-label="قائمة التنقل">
           <div
-            className="absolute inset-0 bg-[#232D3C]/40 backdrop-blur-xs"
+            className="absolute inset-0 bg-[#0B3B60]/40"
             onClick={() => setMenuOpen(false)}
             aria-hidden="true"
           />
           <aside
             id="mobile-nav-drawer"
-            className="absolute top-0 right-0 bottom-0 w-[82vw] max-w-[320px] clay-soft p-6 flex flex-col gap-6 overflow-y-auto shadow-2xl"
+            className="absolute top-0 right-0 bottom-0 w-[80vw] max-w-[300px] bg-white border-l border-[#E2E8F0] p-5 flex flex-col gap-5 overflow-y-auto"
           >
-            <div className="flex items-center justify-between pb-4 border-b border-[#232D3C]/10">
-              <span className="text-2xl font-bold text-[#232D3C]">سدنويا</span>
+            <div className="flex items-center justify-between pb-3 border-b border-[#E2E8F0]">
+              <span className="text-xl font-bold text-[#0B3B60]">سدنويا</span>
               <button
                 type="button"
                 onClick={() => setMenuOpen(false)}
                 aria-label="إغلاق القائمة"
-                className="w-11 h-11 rounded-full btn-glossy flex items-center justify-center text-[#232D3C] cursor-pointer"
+                className="w-10 h-10 rounded border border-[#CBD5E1] bg-white flex items-center justify-center text-[#0B3B60] cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <nav aria-label="تنقل الجوال" className="flex flex-col gap-2">
+            <nav aria-label="تنقل الجوال" className="flex flex-col gap-1">
               <Link
                 to="/"
-                className={`px-4 py-3 rounded-[20px] text-base font-medium transition-colors ${
+                className={`px-3 py-2.5 rounded text-base font-medium ${
                   location.pathname === '/'
-                    ? 'clay-well text-[#232D3C] font-bold'
-                    : 'text-[#67758B] hover:text-[#232D3C]'
+                    ? 'bg-[#0B3B60] text-white font-bold'
+                    : 'text-[#334155] hover:bg-[#F4F6F9]'
                 }`}
               >
                 الرئيسية
@@ -155,15 +145,15 @@ export function Header() {
                   <Link
                     key={item.to}
                     to={item.to}
-                    className={`px-4 py-3 rounded-[20px] text-base font-medium flex items-center justify-between transition-colors ${
+                    className={`px-3 py-2.5 rounded text-base font-medium flex items-center justify-between ${
                       active
-                        ? 'clay-well text-[#232D3C] font-bold'
-                        : 'text-[#67758B] hover:text-[#232D3C]'
+                        ? 'bg-[#0B3B60] text-white font-bold'
+                        : 'text-[#334155] hover:bg-[#F4F6F9]'
                     }`}
                   >
                     <span>{item.label}</span>
                     {isCompare ? (
-                      <span className="text-sm font-bold text-[#2A7A62] tabular-nums">
+                      <span className="text-xs font-bold tabular-nums">
                         {compareIds.length}/3
                       </span>
                     ) : null}
@@ -172,22 +162,22 @@ export function Header() {
               })}
             </nav>
 
-            <div className="pt-2 border-t border-[#232D3C]/10 flex flex-col gap-2 text-sm text-[#67758B]">
-              <Link to="/about" className="px-4 py-2.5 hover:text-[#232D3C]">
+            <div className="pt-3 border-t border-[#E2E8F0] flex flex-col gap-1 text-sm text-[#5B6B7F]">
+              <Link to="/about" className="px-3 py-2 hover:text-[#0B3B60]">
                 من نحن
               </Link>
-              <Link to="/contact" className="px-4 py-2.5 hover:text-[#232D3C]">
+              <Link to="/contact" className="px-3 py-2 hover:text-[#0B3B60]">
                 اتصل بنا
               </Link>
-              <Link to="/privacy" className="px-4 py-2.5 hover:text-[#232D3C]">
+              <Link to="/privacy" className="px-3 py-2 hover:text-[#0B3B60]">
                 سياسة الخصوصية
               </Link>
             </div>
 
-            <div className="mt-auto pt-4">
+            <div className="mt-auto pt-3">
               <Link
                 to="/recommend"
-                className="w-full btn-jade py-3.5 px-5 font-bold text-center inline-flex items-center justify-center"
+                className="w-full btn-primary py-3 px-4 font-bold text-sm"
               >
                 رشّح لي هاتفاً
               </Link>

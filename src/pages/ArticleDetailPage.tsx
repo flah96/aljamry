@@ -14,8 +14,8 @@ export function ArticleDetailPage() {
 
   if (loading) {
     return (
-      <div className="sudnoya-container py-12">
-        <div className="clay-surface rounded-[36px] p-10 h-96 animate-pulse" />
+      <div className="sudnoya-container py-10">
+        <div className="card-flat p-8 h-80" />
       </div>
     );
   }
@@ -24,11 +24,11 @@ export function ArticleDetailPage() {
     return (
       <>
         <SeoHead title="المقال غير موجود" description="المحتوى المطلوب غير متوفر." noIndex />
-        <div className="sudnoya-container py-16">
-          <div className="clay-surface rounded-[34px] p-10 text-center max-w-xl mx-auto">
-            <h1 className="text-2xl font-bold text-[#232D3C] mb-3">المحتوى غير متوفر</h1>
-            <p className="text-sm text-[#67758B] mb-6">قد يكون المقال قيد المراجعة أو الرابط غير صحيح.</p>
-            <Link to="/articles" className="btn-jade px-6 py-3 text-sm font-bold inline-flex">
+        <div className="sudnoya-container py-14">
+          <div className="card-flat p-8 text-center max-w-lg mx-auto">
+            <h1 className="text-2xl font-bold text-[#0B3B60] mb-2">المحتوى غير متوفر</h1>
+            <p className="text-sm text-[#5B6B7F] mb-5">قد يكون المقال قيد المراجعة أو الرابط غير صحيح.</p>
+            <Link to="/articles" className="btn-primary px-6 py-2.5 text-sm font-bold">
               العودة إلى المقالات
             </Link>
           </div>
@@ -83,21 +83,21 @@ export function ArticleDetailPage() {
         jsonLd={[articleSchema, breadcrumbSchema]}
       />
 
-      <div className="sudnoya-container py-8 sm:py-10">
-        <article className="clay-surface rounded-[36px] p-6 sm:p-10 max-w-4xl mx-auto space-y-6">
-          <nav aria-label="مسار التنقل" className="text-xs text-[#67758B] flex flex-wrap items-center gap-2">
-            <Link to="/" className="hover:text-[#232D3C]">الرئيسية</Link>
+      <div className="sudnoya-container py-8">
+        <article className="card-flat p-5 sm:p-8 max-w-4xl mx-auto space-y-5">
+          <nav aria-label="مسار التنقل" className="text-xs text-[#5B6B7F] flex flex-wrap items-center gap-2">
+            <Link to="/" className="hover:text-[#0B3B60]">الرئيسية</Link>
             <span aria-hidden="true">/</span>
-            <Link to={isReview ? '/reviews' : '/articles'} className="hover:text-[#232D3C]">
+            <Link to={isReview ? '/reviews' : '/articles'} className="hover:text-[#0B3B60]">
               {isReview ? 'المراجعات' : 'المقالات'}
             </Link>
             <span aria-hidden="true">/</span>
-            <span className="text-[#232D3C] font-medium line-clamp-1">{article.title}</span>
+            <span className="text-[#1E293B] font-medium line-clamp-1">{article.title}</span>
           </nav>
 
-          <header className="space-y-3">
-            <div className="text-xs text-[#67758B] flex flex-wrap items-center gap-2">
-              <span>{isReview ? 'مراجعة منتج' : 'مقال'}</span>
+          <header className="space-y-2.5">
+            <div className="text-xs text-[#5B6B7F] flex flex-wrap items-center gap-2">
+              <span className="font-bold text-[#0B3B60]">{isReview ? 'مراجعة منتج' : 'مقال'}</span>
               {article.authorName ? (
                 <>
                   <span aria-hidden="true">·</span>
@@ -109,15 +109,15 @@ export function ArticleDetailPage() {
                 {formatArabicDate(article.updatedAt || article.createdAt)}
               </span>
             </div>
-            <h1 className="text-2xl sm:text-4xl font-bold text-[#232D3C] leading-snug">
+            <h1 className="text-2xl sm:text-3xl font-bold text-[#1E293B] leading-snug">
               {article.title}
             </h1>
             {article.excerpt ? (
-              <p className="text-base text-[#67758B] leading-relaxed">{article.excerpt}</p>
+              <p className="text-sm sm:text-base text-[#5B6B7F] leading-relaxed">{article.excerpt}</p>
             ) : null}
           </header>
 
-          <div className="clay-well rounded-[26px] overflow-hidden aspect-[16/9]">
+          <div className="border border-[#E2E8F0] bg-[#F4F6F9] rounded-md overflow-hidden aspect-[16/9]">
             <SmartImage
               src={article.coverImageUrl || FALLBACK_ARTICLE_IMAGE}
               alt={article.coverImageAlt || article.title}
@@ -127,7 +127,7 @@ export function ArticleDetailPage() {
             />
           </div>
 
-          <div className="space-y-4 text-base text-[#232D3C] leading-[1.9] max-w-[72ch]">
+          <div className="space-y-4 text-base text-[#1E293B] leading-[1.9] max-w-[72ch]">
             {paragraphs.map((p, idx) => (
               <p key={idx} className="whitespace-pre-line">
                 {p}
@@ -136,14 +136,14 @@ export function ArticleDetailPage() {
           </div>
 
           {relatedPhone ? (
-            <div className="clay-well rounded-[24px] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="surface-muted p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <p className="text-xs text-[#67758B]">الهاتف المرتبط</p>
-                <p className="text-lg font-bold text-[#232D3C] font-latin">{relatedPhone.name}</p>
+                <p className="text-xs text-[#5B6B7F]">الهاتف المرتبط</p>
+                <p className="text-base font-bold text-[#1E293B] font-latin">{relatedPhone.name}</p>
               </div>
               <Link
                 to={`/phones/${relatedPhone.slug}`}
-                className="btn-jade px-6 py-2.5 text-sm font-bold whitespace-nowrap self-start sm:self-auto"
+                className="btn-primary px-5 py-2 text-sm font-bold whitespace-nowrap self-start sm:self-auto"
               >
                 عرض مواصفات الهاتف
               </Link>

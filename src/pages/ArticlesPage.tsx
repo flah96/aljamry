@@ -25,45 +25,45 @@ export function ArticlesPage({ mode }: { mode: ArticleType }) {
     <>
       <SeoHead title={pageTitle} description={pageDesc} />
 
-      <div className="sudnoya-container py-8 sm:py-10 space-y-8">
-        <header className="clay-surface rounded-[34px] p-6 sm:p-9">
-          <nav aria-label="مسار التنقل" className="text-xs text-[#67758B] mb-2 flex items-center gap-2">
-            <Link to="/" className="hover:text-[#232D3C]">الرئيسية</Link>
+      <div className="bg-[#F4F6F9] border-b border-[#E2E8F0] py-8">
+        <div className="sudnoya-container">
+          <nav aria-label="مسار التنقل" className="text-xs text-[#5B6B7F] mb-2 flex items-center gap-2">
+            <Link to="/" className="hover:text-[#0B3B60]">الرئيسية</Link>
             <span aria-hidden="true">/</span>
-            <span className="text-[#232D3C] font-medium">{pageTitle}</span>
+            <span className="text-[#1E293B] font-medium">{pageTitle}</span>
           </nav>
-          <h1 className="text-3xl sm:text-4xl font-light text-[#232D3C] mb-2">
+          <h1 className="text-2xl sm:text-3xl font-bold text-[#1E293B] mb-2">
             {isReview ? (
               <>
-                مراجعات <span className="font-bold">المنتجات</span>
+                مراجعات <span className="heading-highlight-navy">المنتجات</span>
               </>
             ) : (
               <>
-                المقالات <span className="font-bold">والأدلة</span>
+                المقالات <span className="heading-highlight-amber">والأدلة</span>
               </>
             )}
           </h1>
-          <p className="text-sm sm:text-base text-[#67758B] max-w-2xl leading-relaxed">
-            {pageDesc}
-          </p>
-        </header>
+          <p className="text-sm text-[#5B6B7F] max-w-2xl leading-relaxed">{pageDesc}</p>
+        </div>
+      </div>
 
+      <div className="sudnoya-container py-8">
         {loading ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {[1, 2, 3].map((n) => (
-              <div key={n} className="clay-surface rounded-[30px] p-5 h-72 animate-pulse" />
+              <div key={n} className="card-flat p-4 h-64" />
             ))}
           </div>
         ) : filtered.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {filtered.map((item) => (
               <article
                 key={item.id}
-                className="clay-surface clay-interactive rounded-[30px] p-4 sm:p-5 flex flex-col gap-4"
+                className="card-flat-hover p-4 flex flex-col gap-3"
               >
                 <Link
                   to={`/articles/${item.slug}`}
-                  className="block clay-well rounded-[22px] overflow-hidden aspect-[4/3]"
+                  className="block border border-[#E2E8F0] bg-[#F4F6F9] rounded overflow-hidden aspect-[4/3]"
                 >
                   <SmartImage
                     src={item.coverImageUrl || FALLBACK_ARTICLE_IMAGE}
@@ -73,20 +73,22 @@ export function ArticlesPage({ mode }: { mode: ArticleType }) {
                   />
                 </Link>
 
-                <div className="flex flex-col gap-2 flex-1">
-                  <div className="text-xs text-[#67758B] flex items-center gap-2">
-                    <span>{item.type === 'review' ? 'مراجعة' : 'مقال'}</span>
+                <div className="flex flex-col gap-1.5 flex-1">
+                  <div className="text-xs text-[#5B6B7F] flex items-center gap-2">
+                    <span className="font-bold text-[#0B3B60]">
+                      {item.type === 'review' ? 'مراجعة' : 'مقال'}
+                    </span>
                     <span aria-hidden="true">·</span>
                     <span className="tabular-nums">
                       {formatArabicDate(item.updatedAt || item.createdAt)}
                     </span>
                   </div>
                   <Link to={`/articles/${item.slug}`}>
-                    <h2 className="text-lg font-bold text-[#232D3C] hover:text-[#2A7A62] transition-colors leading-snug">
+                    <h2 className="text-base font-bold text-[#1E293B] hover:text-[#0B3B60] leading-snug">
                       {item.title}
                     </h2>
                   </Link>
-                  <p className="text-sm text-[#67758B] line-clamp-3 leading-relaxed">
+                  <p className="text-sm text-[#5B6B7F] line-clamp-3 leading-relaxed">
                     {item.excerpt}
                   </p>
                 </div>
@@ -94,11 +96,11 @@ export function ArticlesPage({ mode }: { mode: ArticleType }) {
             ))}
           </div>
         ) : (
-          <div className="clay-surface rounded-[32px] p-10 text-center">
-            <p className="text-lg font-bold text-[#232D3C] mb-2">
+          <div className="surface-muted p-8 text-center">
+            <p className="text-base font-bold text-[#0B3B60] mb-1.5">
               {isReview ? 'لا توجد مراجعات منشورة بعد' : 'لا توجد مقالات منشورة بعد'}
             </p>
-            <p className="text-sm text-[#67758B]">
+            <p className="text-sm text-[#5B6B7F]">
               تُضاف وتُعتمد المقالات والمراجعات مباشرة من لوحة الإدارة.
             </p>
           </div>

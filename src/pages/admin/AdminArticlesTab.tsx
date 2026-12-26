@@ -108,12 +108,12 @@ export function AdminArticlesTab({ articles, phones, onChanged, onNotify }: Prop
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       <div className="flex justify-end">
         <button
           type="button"
           onClick={openNew}
-          className="btn-jade px-5 py-2.5 text-sm font-bold inline-flex items-center gap-2 cursor-pointer"
+          className="btn-primary px-5 py-2 text-sm font-bold gap-2 cursor-pointer"
         >
           <Plus className="w-4 h-4" />
           إضافة مقال أو مراجعة
@@ -121,15 +121,15 @@ export function AdminArticlesTab({ articles, phones, onChanged, onNotify }: Prop
       </div>
 
       {editing ? (
-        <form onSubmit={handleSave} className="clay-surface rounded-[32px] p-6 space-y-4">
-          <div className="flex items-center justify-between">
-            <h3 className="text-lg font-bold text-[#232D3C]">
+        <form onSubmit={handleSave} className="card-flat p-5 sm:p-6 space-y-4">
+          <div className="flex items-center justify-between pb-2 border-b border-[#E2E8F0]">
+            <h3 className="text-lg font-bold text-[#1E293B]">
               {isNew ? 'إضافة محتوى جديد' : `تعديل: ${editing.title}`}
             </h3>
             <button
               type="button"
               onClick={() => setEditing(null)}
-              className="w-9 h-9 rounded-full btn-glossy flex items-center justify-center cursor-pointer"
+              className="btn-outline w-9 h-9 cursor-pointer"
               aria-label="إغلاق"
             >
               <X className="w-4 h-4" />
@@ -138,17 +138,17 @@ export function AdminArticlesTab({ articles, phones, onChanged, onNotify }: Prop
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             <label className="space-y-1 sm:col-span-2">
-              <span className="text-xs font-bold text-[#67758B]">العنوان *</span>
+              <span className="text-xs font-bold text-[#5B6B7F]">العنوان *</span>
               <input
                 type="text"
                 required
                 value={editing.title}
                 onChange={(e) => setEditing({ ...editing, title: e.target.value })}
-                className="w-full clay-well rounded-[14px] px-4 py-2 text-sm"
+                className="input-flat w-full px-3.5 py-2 text-sm"
               />
             </label>
             <label className="space-y-1">
-              <span className="text-xs font-bold text-[#67758B]">النوع</span>
+              <span className="text-xs font-bold text-[#5B6B7F]">النوع</span>
               <select
                 value={editing.type}
                 onChange={(e) =>
@@ -157,25 +157,25 @@ export function AdminArticlesTab({ articles, phones, onChanged, onNotify }: Prop
                     type: e.target.value === 'review' ? 'review' : 'article',
                   })
                 }
-                className="w-full clay-well rounded-[14px] px-3.5 py-2 text-sm"
+                className="input-flat w-full px-3.5 py-2 text-sm"
               >
                 <option value="article">مقال</option>
                 <option value="review">مراجعة منتج</option>
               </select>
             </label>
             <label className="space-y-1">
-              <span className="text-xs font-bold text-[#67758B]">الرابط اللطيف (slug لاتيني)</span>
+              <span className="text-xs font-bold text-[#5B6B7F]">الرابط اللطيف (slug لاتيني)</span>
               <input
                 type="text"
                 dir="ltr"
                 value={editing.slug}
                 onChange={(e) => setEditing({ ...editing, slug: e.target.value })}
                 placeholder="how-to-choose-phone"
-                className="w-full clay-well rounded-[14px] px-3.5 py-2 text-sm font-latin"
+                className="input-flat w-full px-3.5 py-2 text-sm font-latin"
               />
             </label>
             <label className="space-y-1">
-              <span className="text-xs font-bold text-[#67758B]">الحالة</span>
+              <span className="text-xs font-bold text-[#5B6B7F]">الحالة</span>
               <select
                 value={editing.status}
                 onChange={(e) =>
@@ -184,18 +184,18 @@ export function AdminArticlesTab({ articles, phones, onChanged, onNotify }: Prop
                     status: e.target.value === 'published' ? 'published' : 'draft',
                   })
                 }
-                className="w-full clay-well rounded-[14px] px-3.5 py-2 text-sm font-bold"
+                className="input-flat w-full px-3.5 py-2 text-sm font-bold"
               >
                 <option value="draft">مسودة</option>
                 <option value="published">منشور</option>
               </select>
             </label>
             <label className="space-y-1">
-              <span className="text-xs font-bold text-[#67758B]">هاتف مرتبط (اختياري)</span>
+              <span className="text-xs font-bold text-[#5B6B7F]">هاتف مرتبط (اختياري)</span>
               <select
                 value={editing.relatedPhoneId}
                 onChange={(e) => setEditing({ ...editing, relatedPhoneId: e.target.value })}
-                className="w-full clay-well rounded-[14px] px-3.5 py-2 text-sm"
+                className="input-flat w-full px-3.5 py-2 text-sm"
               >
                 <option value="">بدون</option>
                 {phones.map((p) => (
@@ -206,67 +206,67 @@ export function AdminArticlesTab({ articles, phones, onChanged, onNotify }: Prop
               </select>
             </label>
             <label className="space-y-1 sm:col-span-2">
-              <span className="text-xs font-bold text-[#67758B]">رابط صورة الغلاف (https://)</span>
+              <span className="text-xs font-bold text-[#5B6B7F]">رابط صورة الغلاف (https://)</span>
               <input
                 type="url"
                 dir="ltr"
                 value={editing.coverImageUrl}
                 onChange={(e) => setEditing({ ...editing, coverImageUrl: e.target.value })}
-                className="w-full clay-well rounded-[14px] px-3.5 py-2 text-sm font-latin"
+                className="input-flat w-full px-3.5 py-2 text-sm font-latin"
               />
             </label>
             <label className="space-y-1">
-              <span className="text-xs font-bold text-[#67758B]">اسم الكاتب</span>
+              <span className="text-xs font-bold text-[#5B6B7F]">اسم الكاتب</span>
               <input
                 type="text"
                 value={editing.authorName}
                 onChange={(e) => setEditing({ ...editing, authorName: e.target.value })}
-                className="w-full clay-well rounded-[14px] px-3.5 py-2 text-sm"
+                className="input-flat w-full px-3.5 py-2 text-sm"
               />
             </label>
           </div>
 
           <label className="space-y-1 block">
-            <span className="text-xs font-bold text-[#67758B]">مقتطف قصير (لوصف SEO)</span>
+            <span className="text-xs font-bold text-[#5B6B7F]">مقتطف قصير (لوصف SEO)</span>
             <textarea
               rows={2}
               value={editing.excerpt}
               onChange={(e) => setEditing({ ...editing, excerpt: e.target.value })}
-              className="w-full clay-well rounded-[16px] p-3 text-sm"
+              className="input-flat w-full p-3 text-sm"
             />
           </label>
 
           <label className="space-y-1 block">
-            <span className="text-xs font-bold text-[#67758B]">المحتوى الكامل</span>
+            <span className="text-xs font-bold text-[#5B6B7F]">المحتوى الكامل</span>
             <textarea
               rows={8}
               value={editing.content}
               onChange={(e) => setEditing({ ...editing, content: e.target.value })}
-              className="w-full clay-well rounded-[18px] p-4 text-sm leading-relaxed"
+              className="input-flat w-full p-3.5 text-sm leading-relaxed"
             />
           </label>
 
           <button
             type="submit"
             disabled={saving}
-            className="btn-jade px-6 py-2.5 text-sm font-bold cursor-pointer disabled:opacity-50"
+            className="btn-primary px-6 py-2 text-sm font-bold cursor-pointer disabled:opacity-50"
           >
             {saving ? 'جارٍ الحفظ...' : 'حفظ'}
           </button>
         </form>
       ) : null}
 
-      <div className="space-y-3">
+      <div className="space-y-2.5">
         {articles.map((a) => (
           <div
             key={a.id}
-            className="clay-surface rounded-[24px] p-4 flex items-center justify-between gap-3"
+            className="card-flat p-4 flex items-center justify-between gap-3"
           >
             <div className="min-w-0">
-              <h4 className="font-bold text-[#232D3C] truncate">{a.title}</h4>
-              <p className="text-xs text-[#67758B]">
+              <h4 className="font-bold text-[#1E293B] truncate">{a.title}</h4>
+              <p className="text-xs text-[#5B6B7F]">
                 {a.type === 'review' ? 'مراجعة' : 'مقال'} ·{' '}
-                <span className={a.status === 'published' ? 'text-[#2A7A62] font-bold' : ''}>
+                <span className={a.status === 'published' ? 'text-[#0B3B60] font-bold' : ''}>
                   {a.status === 'published' ? 'منشور' : 'مسودة'}
                 </span>
               </p>
@@ -276,7 +276,7 @@ export function AdminArticlesTab({ articles, phones, onChanged, onNotify }: Prop
                 type="button"
                 onClick={() => openEdit(a)}
                 aria-label={`تعديل ${a.title}`}
-                className="w-9 h-9 rounded-full btn-glossy flex items-center justify-center cursor-pointer"
+                className="btn-outline w-9 h-9 cursor-pointer"
               >
                 <Pencil className="w-4 h-4" />
               </button>
@@ -284,7 +284,7 @@ export function AdminArticlesTab({ articles, phones, onChanged, onNotify }: Prop
                 type="button"
                 onClick={() => handleDelete(a)}
                 aria-label={`حذف ${a.title}`}
-                className="w-9 h-9 rounded-full btn-glossy flex items-center justify-center text-[#B45345] cursor-pointer"
+                className="btn-outline w-9 h-9 text-[#B42318] cursor-pointer"
               >
                 <Trash2 className="w-4 h-4" />
               </button>
@@ -292,7 +292,7 @@ export function AdminArticlesTab({ articles, phones, onChanged, onNotify }: Prop
           </div>
         ))}
         {articles.length === 0 ? (
-          <div className="clay-soft rounded-[26px] p-8 text-center text-sm text-[#67758B]">
+          <div className="surface-muted p-8 text-center text-sm text-[#5B6B7F]">
             لا توجد مقالات أو مراجعات بعد.
           </div>
         ) : null}
